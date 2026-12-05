@@ -421,6 +421,48 @@
           "label": "平臺標語"
         },
         "title": "平臺設置"
+      },
+      "sso": {
+        "allowlist": {
+          "description": "允許登入的 comMonitor contestantId，以逗號分隔。留空表示允許全部。",
+          "label": "選手白名單"
+        },
+        "disable_admin_local": {
+          "description": "管理員也只能透過 SSO 登入。緊急時可設定環境變數 GZCTF_ALLOW_LOCAL_ADMIN_LOGIN 恢復。",
+          "label": "同時關閉管理員本機登入"
+        },
+        "entry_ticket_lifetime": {
+          "description": "平台入口連結開啟後可繼續使用的時間。",
+          "label": "入口票據有效期（秒）"
+        },
+        "exchange_timeout": {
+          "description": "呼叫 comMonitor exchange 請求的逾時時間。",
+          "label": "exchange 逾時（秒）"
+        },
+        "expected_contest": {
+          "description": "拒絕其他比賽的登入。留空表示不限制。",
+          "label": "限定比賽 ID"
+        },
+        "insecure_tls": {
+          "description": "接受 comMonitor-Server 的自簽憑證，僅供開發。",
+          "label": "接受不安全 TLS"
+        },
+        "local_login": {
+          "description": "管理員與既有使用者仍可使用密碼登入。",
+          "label": "允許本機密碼登入"
+        },
+        "platform_key": {
+          "description": "需與 comMonitor-Server 的 PLATFORM_KEY 一致。保留遮罩表示不修改已儲存的值。",
+          "label": "平台金鑰"
+        },
+        "server_url": {
+          "description": "平台呼叫 exchange 的基底位址，例如 https://monitor.example.edu",
+          "label": "comMonitor-Server 位址"
+        },
+        "sso_only": {
+          "description": "選手必須透過 comMonitor 登入，開放註冊將被關閉。",
+          "label": "僅 SSO 登入"
+        }
       }
     },
     "show_all": "顯示全部",
@@ -582,7 +624,8 @@
       "logo": {
         "custom": "自定義 Logo",
         "default": "使用 GZCTF 圖標"
-      }
+      },
+      "sso_allowlist": "id-1, id-2"
     },
     "teams": {
       "search": "搜索隊伍名稱"

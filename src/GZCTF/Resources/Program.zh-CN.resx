@@ -1133,4 +1133,16 @@
   <data name="Model_PasskeyNameTooLong" xml:space="preserve">
     <value>通行密钥名称不能超过 {1} 个字符</value>
   </data>
+  <data name="Sso_EntryExpired" xml:space="preserve">
+    <value>该登录链接已过期或已被使用，请从 comMonitor 重新打开比赛入口。</value>
+  </data>
+  <data name="Sso_ExchangeFailed" xml:space="preserve">
+    <value>comMonitor 未能验证本次登录。</value>
+  </data>
+  <data name="Sso_AccountFailed" xml:space="preserve">
+    <value>无法为本次比赛准备你的账号。</value>
+  </data>
+  <data name="Sso_LocalLoginDisabled" xml:space="preserve">
+    <value>本地密码登录已关闭，请通过 comMonitor 登录。</value>
+  </data>
 </root>

@@ -421,6 +421,48 @@
           "label": "Slogan platform"
         },
         "title": "Pengaturan platform"
+      },
+      "sso": {
+        "allowlist": {
+          "description": "contestantId comMonitor dipisah koma. Kosong = semua diizinkan.",
+          "label": "Daftar peserta yang diizinkan"
+        },
+        "disable_admin_local": {
+          "description": "Administrator juga hanya masuk lewat SSO. Variabel lingkungan GZCTF_ALLOW_LOCAL_ADMIN_LOGIN memulihkannya saat darurat.",
+          "label": "Nonaktifkan login lokal untuk admin"
+        },
+        "entry_ticket_lifetime": {
+          "description": "Berapa lama tautan masuk tetap dapat dipakai setelah dibuka.",
+          "label": "Masa berlaku tiket masuk (detik)"
+        },
+        "exchange_timeout": {
+          "description": "Batas waktu permintaan exchange ke comMonitor.",
+          "label": "Batas waktu exchange (detik)"
+        },
+        "expected_contest": {
+          "description": "Tolak masuk dari kontes lain. Kosong = tanpa batasan.",
+          "label": "ID kontes yang diharapkan"
+        },
+        "insecure_tls": {
+          "description": "Terima sertifikat self-signed dari comMonitor-Server. Hanya untuk pengembangan.",
+          "label": "Terima TLS tidak aman"
+        },
+        "local_login": {
+          "description": "Administrator dan pengguna yang ada dapat memakai kata sandi.",
+          "label": "Izinkan masuk dengan kata sandi"
+        },
+        "platform_key": {
+          "description": "Harus sama dengan PLATFORM_KEY di comMonitor-Server. Biarkan mask untuk mempertahankan nilai tersimpan.",
+          "label": "Kunci platform"
+        },
+        "server_url": {
+          "description": "URL dasar untuk panggilan exchange, misalnya https://monitor.example.edu",
+          "label": "URL comMonitor-Server"
+        },
+        "sso_only": {
+          "description": "Peserta hanya masuk melalui comMonitor; pendaftaran terbuka dinonaktifkan.",
+          "label": "Hanya masuk SSO"
+        }
       }
     },
     "show_all": "Tampilan semua",
@@ -582,7 +624,8 @@
       "logo": {
         "custom": "Kustom logo",
         "default": "Gunakan GZCTF icon"
-      }
+      },
+      "sso_allowlist": "id-1, id-2"
     },
     "teams": {
       "search": "Cari berdasarkan nama"

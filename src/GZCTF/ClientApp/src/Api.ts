@@ -409,6 +409,30 @@ export interface ProfileUserInfoModel {
 }
 
 /** Global configuration update */
+/** SSO (comMonitor) configuration */
+export interface SsoConfig {
+  /** Base URL of comMonitor-Server */
+  serverUrl?: string;
+  /** Shared secret sent as X-Platform-Key; masked as ******** when stored */
+  platformKey?: string;
+  /** Allow-list of comMonitor contestant IDs; empty allows everyone */
+  allowedContestants?: string;
+  /** Reject sign-ins from other contests */
+  expectedContestId?: string | null;
+  /**
+   * Lifetime of a platform entry ticket in seconds
+   * @format int32
+   */
+  entryTicketLifetimeSeconds?: number;
+  /**
+   * Request timeout for the comMonitor exchange call in seconds
+   * @format int32
+   */
+  exchangeTimeoutSeconds?: number;
+  /** Accept self-signed certificates from comMonitor-Server (development only) */
+  allowInsecureTls?: boolean;
+}
+
 export interface ConfigEditModel {
   /** User policy */
   accountPolicy?: AccountPolicy | null;
@@ -416,6 +440,7 @@ export interface ConfigEditModel {
   globalConfig?: GlobalConfig | null;
   /** Game policy */
   containerPolicy?: ContainerPolicy | null;
+  ssoConfig?: SsoConfig | null;
 }
 
 /** Account policy */
@@ -450,6 +475,12 @@ export interface GlobalConfig {
   logoHash?: string | null;
   /** Platform favicon hash */
   faviconHash?: string | null;
+  /** Whether contestants must sign in through comMonitor SSO */
+  ssoOnlyLogin?: boolean;
+  /** Whether local password login is available to anyone at all */
+  localLoginEnabled?: boolean;
+  /** Also disable local password login for administrators */
+  disableAdminLocalLogin?: boolean;
 }
 
 /** Container policy */
@@ -2161,6 +2192,10 @@ export interface ClientConfig {
    * @format int32
    */
   renewalWindow?: number;
+  /** Whether contestants must sign in through comMonitor SSO */
+  ssoOnlyLogin?: boolean;
+  /** Whether local password login is available to anyone at all */
+  localLoginEnabled?: boolean;
 }
 
 /** Client CAPTCHA information */

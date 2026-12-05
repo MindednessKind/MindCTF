@@ -421,6 +421,48 @@
           "label": "平台标语"
         },
         "title": "平台设置"
+      },
+      "sso": {
+        "allowlist": {
+          "description": "允许登录的 comMonitor contestantId，逗号分隔。留空表示允许全部。",
+          "label": "选手白名单"
+        },
+        "disable_admin_local": {
+          "description": "管理员也只能通过 SSO 登录。紧急情况下可设置环境变量 GZCTF_ALLOW_LOCAL_ADMIN_LOGIN 恢复。",
+          "label": "同时关闭管理员本地登录"
+        },
+        "entry_ticket_lifetime": {
+          "description": "平台入口链接被打开后可继续使用的时间。",
+          "label": "入口票据有效期（秒）"
+        },
+        "exchange_timeout": {
+          "description": "调用 comMonitor exchange 请求的超时时间。",
+          "label": "exchange 超时（秒）"
+        },
+        "expected_contest": {
+          "description": "拒绝其他比赛的登录。留空表示不限制。",
+          "label": "限定比赛 ID"
+        },
+        "insecure_tls": {
+          "description": "接受 comMonitor-Server 的自签名证书，仅用于开发。",
+          "label": "接受不安全 TLS"
+        },
+        "local_login": {
+          "description": "管理员和已有用户仍可使用密码登录。",
+          "label": "允许本地密码登录"
+        },
+        "platform_key": {
+          "description": "需与 comMonitor-Server 的 PLATFORM_KEY 一致。保留掩码表示不修改已保存的值。",
+          "label": "平台密钥"
+        },
+        "server_url": {
+          "description": "平台调用 exchange 的基地址，例如 https://monitor.example.edu",
+          "label": "comMonitor-Server 地址"
+        },
+        "sso_only": {
+          "description": "选手必须通过 comMonitor 登录，开放注册将被关闭。",
+          "label": "仅 SSO 登录"
+        }
       }
     },
     "show_all": "显示全部",
@@ -582,7 +624,8 @@
       "logo": {
         "custom": "自定义 Logo",
         "default": "使用 GZCTF 图标"
-      }
+      },
+      "sso_allowlist": "id-1, id-2"
     },
     "teams": {
       "search": "搜索队伍名称"

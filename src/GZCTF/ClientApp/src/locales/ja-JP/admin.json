@@ -421,6 +421,48 @@
           "label": "スローガン"
         },
         "title": "プラットフォーム設定"
+      },
+      "sso": {
+        "allowlist": {
+          "description": "サインインを許可する comMonitor contestantId（カンマ区切り）。空なら全員許可。",
+          "label": "選手許可リスト"
+        },
+        "disable_admin_local": {
+          "description": "管理者も SSO のみになります。緊急時は環境変数 GZCTF_ALLOW_LOCAL_ADMIN_LOGIN で復旧できます。",
+          "label": "管理者のローカルログインも無効化"
+        },
+        "entry_ticket_lifetime": {
+          "description": "入口リンクを開いた後、使用できる時間。",
+          "label": "入口チケット有効期間（秒）"
+        },
+        "exchange_timeout": {
+          "description": "comMonitor exchange 呼び出しのタイムアウト。",
+          "label": "exchange タイムアウト（秒）"
+        },
+        "expected_contest": {
+          "description": "別コンテストからのサインインを拒否します。空なら制限なし。",
+          "label": "対象コンテスト ID"
+        },
+        "insecure_tls": {
+          "description": "comMonitor-Server の自己署名証明書を許可します。開発用のみ。",
+          "label": "安全でない TLS を許可"
+        },
+        "local_login": {
+          "description": "管理者と既存ユーザーはパスワードでサインインできます。",
+          "label": "パスワードログインを許可"
+        },
+        "platform_key": {
+          "description": "comMonitor-Server の PLATFORM_KEY と一致させてください。マスクのままにすると保存値が維持されます。",
+          "label": "プラットフォームキー"
+        },
+        "server_url": {
+          "description": "exchange 呼び出しに使う基底 URL（例: https://monitor.example.edu）",
+          "label": "comMonitor-Server URL"
+        },
+        "sso_only": {
+          "description": "選手は comMonitor 経由でのみサインインできます。一般登録は無効になります。",
+          "label": "SSO のみ"
+        }
       }
     },
     "show_all": "すべてを表示",
@@ -582,7 +624,8 @@
       "logo": {
         "custom": "アイコンをカスタマイズします。",
         "default": "GZCTFのアイコンを使用"
-      }
+      },
+      "sso_allowlist": "id-1, id-2"
     },
     "teams": {
       "search": "チーム名を検索"

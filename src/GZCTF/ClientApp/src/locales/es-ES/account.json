@@ -11,6 +11,7 @@
     "register": "Registrarse",
     "reset": "Restablecer contraseña",
     "save_profile": "Guardar perfil",
+    "sso_login": "Iniciar sesión con comMonitor",
     "update_email": "Cambiar correo electrónico",
     "verify_account": "Verificar cuenta"
   },
@@ -94,25 +95,25 @@
     }
   },
   "passkey": {
-    "failed": "No se pudo completar la solicitud de la llave de acceso.",
-    "title": "Llaves de acceso",
-    "login": "Iniciar sesión con una llave de acceso",
-    "description": "Inicia sesión sin contraseña con tu huella, rostro, PIN del dispositivo o llave de seguridad.",
     "add": "Añadir llave de acceso",
-    "rename": "Cambiar nombre",
-    "remove": "Eliminar",
-    "remove_confirm": "¿Eliminar «{{name}}»? Ya no podrás iniciar sesión con esta llave de acceso.",
-    "name": "Nombre de la llave de acceso",
+    "already_registered": "Esta llave de acceso ya está registrada. Prueba otro autenticador.",
+    "cancelled": "La solicitud de llave de acceso se canceló o caducó. Inténtalo de nuevo.",
     "confirm_password": "Confirma tu contraseña actual para añadir una llave de acceso.",
     "created": "Añadida el {{date}}",
-    "unnamed": "Llave de acceso sin nombre",
-    "saved": "Llave de acceso guardada.",
-    "removed": "Llave de acceso eliminada.",
-    "unsupported": "Las llaves de acceso no están disponibles. Puedes seguir iniciando sesión con tu contraseña.",
-    "cancelled": "La solicitud de llave de acceso se canceló o caducó. Inténtalo de nuevo.",
-    "already_registered": "Esta llave de acceso ya está registrada. Prueba otro autenticador.",
+    "description": "Inicia sesión sin contraseña con tu huella, rostro, PIN del dispositivo o llave de seguridad.",
+    "failed": "No se pudo completar la solicitud de la llave de acceso.",
+    "limit": "Puedes registrar hasta 10 llaves de acceso.",
     "load_failed": "No se pudieron cargar tus llaves de acceso. Vuelve a abrir este diálogo para intentarlo de nuevo.",
-    "limit": "Puedes registrar hasta 10 llaves de acceso."
+    "login": "Iniciar sesión con una llave de acceso",
+    "name": "Nombre de la llave de acceso",
+    "remove": "Eliminar",
+    "remove_confirm": "¿Eliminar «{{name}}»? Ya no podrás iniciar sesión con esta llave de acceso.",
+    "removed": "Llave de acceso eliminada.",
+    "rename": "Cambiar nombre",
+    "saved": "Llave de acceso guardada.",
+    "title": "Llaves de acceso",
+    "unnamed": "Llave de acceso sin nombre",
+    "unsupported": "Las llaves de acceso no están disponibles. Puedes seguir iniciando sesión con tu contraseña."
   },
   "password": {
     "empty": "La contraseña no puede estar vacía",
@@ -126,6 +127,19 @@
   "placeholder": {
     "bio": "Esta persona es perezosa, no escribió nada",
     "computing": "Por favor espere un momento mientras computando..."
+  },
+  "sso": {
+    "back_to_login": "Volver al inicio de sesión",
+    "confirm": "Entrar en la competición",
+    "description": "El cliente comMonitor ha verificado su identidad. Confirme para entrar en la competición.",
+    "expired": "Este enlace de inicio de sesión ya no es válido",
+    "expired_hint": "Vuelva a abrir la entrada de la competición desde el cliente comMonitor.",
+    "failed": "Error al iniciar sesión",
+    "local_disabled": "El inicio de sesión con contraseña local está desactivado. Inicie sesión mediante comMonitor.",
+    "missing_parameters": "Al enlace de inicio de sesión le faltan parámetros.",
+    "not_configured": "La plataforma aún no está configurada para el inicio de sesión con comMonitor.",
+    "success": "Sesión iniciada",
+    "title": "Iniciar sesión con comMonitor"
   },
   "title": {
     "confirm": "Verificación de correo electrónico",

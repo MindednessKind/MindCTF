@@ -421,6 +421,48 @@
           "label": "Slogan de la plateforme"
         },
         "title": "Paramètres de la plateforme"
+      },
+      "sso": {
+        "allowlist": {
+          "description": "contestantId comMonitor séparés par des virgules. Vide = tout le monde.",
+          "label": "Liste d'autorisation des participants"
+        },
+        "disable_admin_local": {
+          "description": "Les administrateurs se connectent alors uniquement via SSO. La variable d'environnement GZCTF_ALLOW_LOCAL_ADMIN_LOGIN la rétablit en urgence.",
+          "label": "Désactiver la connexion locale des admins"
+        },
+        "entry_ticket_lifetime": {
+          "description": "Durée pendant laquelle un lien d'entrée reste utilisable après ouverture.",
+          "label": "Durée du ticket d'entrée (s)"
+        },
+        "exchange_timeout": {
+          "description": "Délai de la requête exchange vers comMonitor.",
+          "label": "Délai d'expiration exchange (s)"
+        },
+        "expected_contest": {
+          "description": "Refuser les connexions d'une autre compétition. Vide = aucune restriction.",
+          "label": "ID de compétition attendu"
+        },
+        "insecure_tls": {
+          "description": "Accepter les certificats auto-signés de comMonitor-Server. Développement uniquement.",
+          "label": "Accepter un TLS non sécurisé"
+        },
+        "local_login": {
+          "description": "Les administrateurs et les utilisateurs existants peuvent utiliser un mot de passe.",
+          "label": "Autoriser la connexion par mot de passe"
+        },
+        "platform_key": {
+          "description": "Doit correspondre à PLATFORM_KEY sur comMonitor-Server. Laissez le masque pour conserver la valeur enregistrée.",
+          "label": "Clé de plateforme"
+        },
+        "server_url": {
+          "description": "URL de base pour l'appel exchange, par exemple https://monitor.example.edu",
+          "label": "URL de comMonitor-Server"
+        },
+        "sso_only": {
+          "description": "Les participants se connectent uniquement via comMonitor ; l'inscription ouverte est désactivée.",
+          "label": "Connexion SSO uniquement"
+        }
       }
     },
     "show_all": "Afficher tout",
@@ -582,7 +624,8 @@
       "logo": {
         "custom": "Logo personnalisé",
         "default": "Utiliser l'icône GZCTF"
-      }
+      },
+      "sso_allowlist": "id-1, id-2"
     },
     "teams": {
       "search": "Rechercher par nom"

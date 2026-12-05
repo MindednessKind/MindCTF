@@ -11,6 +11,7 @@
     "register": "Đăng ký",
     "reset": "Đặt lại Mật khẩu",
     "save_profile": "Lưu Hồ sơ",
+    "sso_login": "Đăng nhập bằng comMonitor",
     "update_email": "Thay đổi Email",
     "verify_account": "Xác minh Tài khoản"
   },
@@ -94,25 +95,25 @@
     }
   },
   "passkey": {
-    "failed": "Không thể hoàn tất yêu cầu passkey.",
-    "title": "Passkey",
-    "login": "Đăng nhập bằng passkey",
-    "description": "Đăng nhập không cần mật khẩu bằng vân tay, khuôn mặt, mã PIN thiết bị hoặc khóa bảo mật.",
     "add": "Thêm passkey",
-    "rename": "Đổi tên",
-    "remove": "Xóa",
-    "remove_confirm": "Xóa “{{name}}”? Bạn sẽ không thể đăng nhập bằng passkey này nữa.",
-    "name": "Tên passkey",
+    "already_registered": "Passkey này đã được đăng ký. Hãy thử trình xác thực khác.",
+    "cancelled": "Yêu cầu passkey đã bị hủy hoặc hết thời gian chờ. Vui lòng thử lại.",
     "confirm_password": "Xác nhận mật khẩu hiện tại để thêm passkey.",
     "created": "Đã thêm vào {{date}}",
-    "unnamed": "Passkey chưa đặt tên",
-    "saved": "Đã lưu passkey.",
-    "removed": "Đã xóa passkey.",
-    "unsupported": "Passkey không khả dụng. Bạn vẫn có thể đăng nhập bằng mật khẩu.",
-    "cancelled": "Yêu cầu passkey đã bị hủy hoặc hết thời gian chờ. Vui lòng thử lại.",
-    "already_registered": "Passkey này đã được đăng ký. Hãy thử trình xác thực khác.",
+    "description": "Đăng nhập không cần mật khẩu bằng vân tay, khuôn mặt, mã PIN thiết bị hoặc khóa bảo mật.",
+    "failed": "Không thể hoàn tất yêu cầu passkey.",
+    "limit": "Bạn có thể đăng ký tối đa 10 passkey.",
     "load_failed": "Không thể tải passkey. Vui lòng mở lại hộp thoại này để thử lại.",
-    "limit": "Bạn có thể đăng ký tối đa 10 passkey."
+    "login": "Đăng nhập bằng passkey",
+    "name": "Tên passkey",
+    "remove": "Xóa",
+    "remove_confirm": "Xóa “{{name}}”? Bạn sẽ không thể đăng nhập bằng passkey này nữa.",
+    "removed": "Đã xóa passkey.",
+    "rename": "Đổi tên",
+    "saved": "Đã lưu passkey.",
+    "title": "Passkey",
+    "unnamed": "Passkey chưa đặt tên",
+    "unsupported": "Passkey không khả dụng. Bạn vẫn có thể đăng nhập bằng mật khẩu."
   },
   "password": {
     "empty": "Mật khẩu không được để trống",
@@ -126,6 +127,19 @@
   "placeholder": {
     "bio": "Người dùng này khá lười biếng, không có gì được viết ở đây cả",
     "computing": "Vui lòng chờ trong giây lát..."
+  },
+  "sso": {
+    "back_to_login": "Quay lại đăng nhập",
+    "confirm": "Vào cuộc thi",
+    "description": "Ứng dụng comMonitor đã xác minh danh tính của bạn. Xác nhận để vào cuộc thi.",
+    "expired": "Liên kết đăng nhập này không còn hợp lệ",
+    "expired_hint": "Mở lại lối vào cuộc thi từ ứng dụng comMonitor.",
+    "failed": "Đăng nhập thất bại",
+    "local_disabled": "Đăng nhập bằng mật khẩu cục bộ đã bị tắt. Hãy đăng nhập qua comMonitor.",
+    "missing_parameters": "Liên kết đăng nhập thiếu tham số bắt buộc.",
+    "not_configured": "Nền tảng chưa được cấu hình đăng nhập bằng comMonitor.",
+    "success": "Đã đăng nhập",
+    "title": "Đăng nhập bằng comMonitor"
   },
   "title": {
     "confirm": "Xác Minh Email",

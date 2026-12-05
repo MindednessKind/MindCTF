@@ -1,7 +1,7 @@
-import { Anchor, Button, Grid, PasswordInput, Text, TextInput } from '@mantine/core'
+import { Anchor, Button, Grid, Paper, PasswordInput, Stack, Text, TextInput, Title } from '@mantine/core'
 import { useInputState } from '@mantine/hooks'
 import { showNotification, updateNotification } from '@mantine/notifications'
-import { mdiCheck, mdiClose } from '@mdi/js'
+import { mdiCheck, mdiClose, mdiShieldAccountOutline } from '@mdi/js'
 import { Icon } from '@mdi/react'
 import { FC, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -35,6 +35,11 @@ const Login: FC = () => {
   const { captchaRef, getToken, cleanUp } = useCaptchaRef()
   const { user, mutate } = useUser()
   const { config } = useConfig()
+
+  // When the platform is configured for SSO-only sign-in, contestants have no local
+  // credential. The backend still accepts administrator password login.
+  const ssoOnly = config?.ssoOnlyLogin ?? false
+  const localLoginEnabled = config?.localLoginEnabled ?? true
 
   const { t } = useTranslation()
 
@@ -146,6 +151,28 @@ const Login: FC = () => {
     }
   }
 
+  if (!localLoginEnabled) {
+    return (
+      <AccountView>
+        <Stack align="center" gap="md" w="100%">
+          <Icon path={mdiShieldAccountOutline} size={2.4} color="var(--mantine-color-blue-5)" />
+          <Title order={4}>{t('account.sso.title')}</Title>
+          <Text size="sm" c="dimmed" ta="center">
+            {t('account.sso.description')}
+          </Text>
+          <Paper withBorder p="sm" w="100%">
+            <Text size="xs" c="dimmed" ta="center">
+              {t('account.sso.local_disabled')}
+            </Text>
+          </Paper>
+          <Anchor fz="xs" component={Link} to="/">
+            {t('account.sso.back_to_login')}
+          </Anchor>
+        </Stack>
+      </AccountView>
+    )
+  }
+
   return (
     <AccountView onSubmit={onLogin}>
       <TextInput
@@ -173,11 +200,13 @@ const Login: FC = () => {
         {t('account.anchor.recovery')}
       </Anchor>
       <Grid grow w="100%">
-        <Grid.Col span={2}>
-          <Button fullWidth variant="outline" component={Link} to="/account/register">
-            {t('account.button.register')}
-          </Button>
-        </Grid.Col>
+        {!ssoOnly && (
+          <Grid.Col span={2}>
+            <Button fullWidth variant="outline" component={Link} to="/account/register">
+              {t('account.button.register')}
+            </Button>
+          </Grid.Col>
+        )}
         <Grid.Col span={2}>
           <Button fullWidth disabled={disabled} onClick={onLogin}>
             {t('account.button.login')}

@@ -1133,4 +1133,16 @@
   <data name="Model_PasskeyNameTooLong" xml:space="preserve">
     <value>Название passkey не должно превышать {1} символов</value>
   </data>
+  <data name="Sso_EntryExpired" xml:space="preserve">
+    <value>Ссылка для входа истекла или уже использована. Откройте вход заново из comMonitor.</value>
+  </data>
+  <data name="Sso_ExchangeFailed" xml:space="preserve">
+    <value>comMonitor не смог подтвердить этот вход.</value>
+  </data>
+  <data name="Sso_AccountFailed" xml:space="preserve">
+    <value>Не удалось подготовить аккаунт для этого соревнования.</value>
+  </data>
+  <data name="Sso_LocalLoginDisabled" xml:space="preserve">
+    <value>Вход по паролю отключён. Войдите через comMonitor.</value>
+  </data>
 </root>

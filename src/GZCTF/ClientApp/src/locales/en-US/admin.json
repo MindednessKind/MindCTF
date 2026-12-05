@@ -421,6 +421,48 @@
           "label": "Platform Slogan"
         },
         "title": "Platform Settings"
+      },
+      "sso": {
+        "allowlist": {
+          "description": "Comma-separated comMonitor contestant IDs allowed to sign in. Empty allows every contestant.",
+          "label": "Contestant allow-list"
+        },
+        "disable_admin_local": {
+          "description": "Administrators can then only sign in through SSO. The GZCTF_ALLOW_LOCAL_ADMIN_LOGIN environment variable restores it in an emergency.",
+          "label": "Disable local login for admins"
+        },
+        "entry_ticket_lifetime": {
+          "description": "How long a platform entry link stays usable after it is opened.",
+          "label": "Entry ticket lifetime (seconds)"
+        },
+        "exchange_timeout": {
+          "description": "Timeout for the comMonitor exchange request.",
+          "label": "Exchange timeout (seconds)"
+        },
+        "expected_contest": {
+          "description": "Reject sign-ins from a different contest. Leave empty to accept any.",
+          "label": "Expected contest ID"
+        },
+        "insecure_tls": {
+          "description": "Accept self-signed certificates from comMonitor-Server. Development only.",
+          "label": "Accept insecure TLS"
+        },
+        "local_login": {
+          "description": "Administrators and existing users may still use a password.",
+          "label": "Allow local password sign-in"
+        },
+        "platform_key": {
+          "description": "Must match PLATFORM_KEY on comMonitor-Server. Leave the mask unchanged to keep the stored value.",
+          "label": "Platform key"
+        },
+        "server_url": {
+          "description": "Base URL used for the platform exchange call, for example https://monitor.example.edu",
+          "label": "comMonitor-Server URL"
+        },
+        "sso_only": {
+          "description": "Contestants must sign in through comMonitor; open registration is disabled.",
+          "label": "SSO-only sign-in"
+        }
       }
     },
     "show_all": "Show All",
@@ -582,7 +624,8 @@
       "logo": {
         "custom": "Custom Logo",
         "default": "Use GZCTF Icon"
-      }
+      },
+      "sso_allowlist": "id-1, id-2"
     },
     "teams": {
       "search": "Search by name"

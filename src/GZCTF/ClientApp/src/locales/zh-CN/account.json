@@ -11,6 +11,7 @@
     "register": "注册",
     "reset": "重置密码",
     "save_profile": "保存个人信息",
+    "sso_login": "使用 comMonitor 登录",
     "update_email": "更改邮箱",
     "verify_account": "验证账户"
   },
@@ -94,25 +95,25 @@
     }
   },
   "passkey": {
-    "failed": "无法完成通行密钥请求。",
-    "title": "通行密钥",
-    "login": "使用通行密钥登录",
-    "description": "使用指纹、面容、设备 PIN 码或安全密钥登录，无需输入密码。",
     "add": "添加通行密钥",
-    "rename": "重命名",
-    "remove": "移除",
-    "remove_confirm": "确定移除“{{name}}”吗？移除后将无法使用此通行密钥登录。",
-    "name": "通行密钥名称",
+    "already_registered": "此通行密钥已注册，请尝试其他验证器。",
+    "cancelled": "通行密钥请求已取消或超时，请重试。",
     "confirm_password": "请输入当前密码以添加通行密钥。",
     "created": "添加于 {{date}}",
-    "unnamed": "未命名的通行密钥",
-    "saved": "通行密钥已保存。",
-    "removed": "通行密钥已移除。",
-    "unsupported": "通行密钥不可用，你仍可使用密码登录。",
-    "cancelled": "通行密钥请求已取消或超时，请重试。",
-    "already_registered": "此通行密钥已注册，请尝试其他验证器。",
+    "description": "使用指纹、面容、设备 PIN 码或安全密钥登录，无需输入密码。",
+    "failed": "无法完成通行密钥请求。",
+    "limit": "最多可以注册 10 个通行密钥。",
     "load_failed": "无法加载通行密钥，请重新打开此对话框重试。",
-    "limit": "最多可以注册 10 个通行密钥。"
+    "login": "使用通行密钥登录",
+    "name": "通行密钥名称",
+    "remove": "移除",
+    "remove_confirm": "确定移除“{{name}}”吗？移除后将无法使用此通行密钥登录。",
+    "removed": "通行密钥已移除。",
+    "rename": "重命名",
+    "saved": "通行密钥已保存。",
+    "title": "通行密钥",
+    "unnamed": "未命名的通行密钥",
+    "unsupported": "通行密钥不可用，你仍可使用密码登录。"
   },
   "password": {
     "empty": "密码不能为空",
@@ -126,6 +127,19 @@
   "placeholder": {
     "bio": "这个人很懒，什么都没有写",
     "computing": "计算中，请稍等..."
+  },
+  "sso": {
+    "back_to_login": "返回登录",
+    "confirm": "进入比赛",
+    "description": "comMonitor 客户端已验证你的身份，确认后即可进入比赛。",
+    "expired": "该登录链接已失效",
+    "expired_hint": "请从 comMonitor 客户端重新打开比赛入口。",
+    "failed": "登录失败",
+    "local_disabled": "本地密码登录已关闭，请通过 comMonitor 登录。",
+    "missing_parameters": "登录链接缺少必要参数。",
+    "not_configured": "平台尚未配置 comMonitor 登录。",
+    "success": "登录成功",
+    "title": "通过 comMonitor 登录"
   },
   "title": {
     "confirm": "邮箱验证",

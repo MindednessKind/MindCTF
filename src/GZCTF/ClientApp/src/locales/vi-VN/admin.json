@@ -421,6 +421,48 @@
           "label": "Khẩu hiệu nền tảng."
         },
         "title": "Cài đặt nền tảng."
+      },
+      "sso": {
+        "allowlist": {
+          "description": "contestantId comMonitor cách nhau bằng dấu phẩy. Để trống = cho phép tất cả.",
+          "label": "Danh sách thí sinh được phép"
+        },
+        "disable_admin_local": {
+          "description": "Quản trị viên cũng chỉ đăng nhập qua SSO. Biến môi trường GZCTF_ALLOW_LOCAL_ADMIN_LOGIN khôi phục khi khẩn cấp.",
+          "label": "Tắt đăng nhập cục bộ cho quản trị viên"
+        },
+        "entry_ticket_lifetime": {
+          "description": "Liên kết vào còn dùng được bao lâu sau khi mở.",
+          "label": "Thời hạn phiếu vào (giây)"
+        },
+        "exchange_timeout": {
+          "description": "Thời gian chờ yêu cầu exchange tới comMonitor.",
+          "label": "Thời gian chờ exchange (giây)"
+        },
+        "expected_contest": {
+          "description": "Từ chối đăng nhập từ cuộc thi khác. Để trống = không giới hạn.",
+          "label": "ID cuộc thi mong đợi"
+        },
+        "insecure_tls": {
+          "description": "Chấp nhận chứng chỉ tự ký từ comMonitor-Server. Chỉ dùng khi phát triển.",
+          "label": "Chấp nhận TLS không an toàn"
+        },
+        "local_login": {
+          "description": "Quản trị viên và người dùng hiện có vẫn dùng được mật khẩu.",
+          "label": "Cho phép đăng nhập bằng mật khẩu"
+        },
+        "platform_key": {
+          "description": "Phải khớp với PLATFORM_KEY trên comMonitor-Server. Giữ nguyên mặt nạ để bảo toàn giá trị đã lưu.",
+          "label": "Khóa nền tảng"
+        },
+        "server_url": {
+          "description": "URL gốc cho lệnh gọi exchange, ví dụ https://monitor.example.edu",
+          "label": "URL comMonitor-Server"
+        },
+        "sso_only": {
+          "description": "Thí sinh chỉ đăng nhập qua comMonitor; đăng ký công khai bị tắt.",
+          "label": "Chỉ đăng nhập SSO"
+        }
       }
     },
     "show_all": "Hiển thị tất cả.",
@@ -582,7 +624,8 @@
       "logo": {
         "custom": "Logo tùy chỉnh",
         "default": "Sử dụng biểu tượng GZCTF"
-      }
+      },
+      "sso_allowlist": "id-1, id-2"
     },
     "teams": {
       "search": "Tìm kiếm theo tên"

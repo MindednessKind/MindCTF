@@ -11,6 +11,7 @@
     "register": "註冊",
     "reset": "重置密碼",
     "save_profile": "保存個人信息",
+    "sso_login": "使用 comMonitor 登入",
     "update_email": "更改郵箱",
     "verify_account": "驗證帳戶"
   },
@@ -94,25 +95,25 @@
     }
   },
   "passkey": {
-    "failed": "無法完成通行密鑰請求。",
-    "title": "通行密鑰",
-    "login": "使用通行密鑰登入",
-    "description": "使用指紋、臉部辨識、裝置 PIN 碼或安全金鑰登入，無需輸入密碼。",
     "add": "新增通行密鑰",
-    "rename": "重新命名",
-    "remove": "移除",
-    "remove_confirm": "確定移除「{{name}}」嗎？移除後將無法使用此通行密鑰登入。",
-    "name": "通行密鑰名稱",
+    "already_registered": "此通行密鑰已註冊，請嘗試其他驗證器。",
+    "cancelled": "通行密鑰請求已取消或逾時，請重試。",
     "confirm_password": "請輸入目前密碼以新增通行密鑰。",
     "created": "新增於 {{date}}",
-    "unnamed": "未命名的通行密鑰",
-    "saved": "通行密鑰已儲存。",
-    "removed": "通行密鑰已移除。",
-    "unsupported": "通行密鑰無法使用，你仍可使用密碼登入。",
-    "cancelled": "通行密鑰請求已取消或逾時，請重試。",
-    "already_registered": "此通行密鑰已註冊，請嘗試其他驗證器。",
+    "description": "使用指紋、臉部辨識、裝置 PIN 碼或安全金鑰登入，無需輸入密碼。",
+    "failed": "無法完成通行密鑰請求。",
+    "limit": "最多可以註冊 10 個通行密鑰。",
     "load_failed": "無法載入通行密鑰，請重新開啟此對話框重試。",
-    "limit": "最多可以註冊 10 個通行密鑰。"
+    "login": "使用通行密鑰登入",
+    "name": "通行密鑰名稱",
+    "remove": "移除",
+    "remove_confirm": "確定移除「{{name}}」嗎？移除後將無法使用此通行密鑰登入。",
+    "removed": "通行密鑰已移除。",
+    "rename": "重新命名",
+    "saved": "通行密鑰已儲存。",
+    "title": "通行密鑰",
+    "unnamed": "未命名的通行密鑰",
+    "unsupported": "通行密鑰無法使用，你仍可使用密碼登入。"
   },
   "password": {
     "empty": "密碼不能為空",
@@ -126,6 +127,19 @@
   "placeholder": {
     "bio": "這個人很懶，什麼都沒有寫",
     "computing": "計算中，請稍等..."
+  },
+  "sso": {
+    "back_to_login": "返回登入",
+    "confirm": "進入比賽",
+    "description": "comMonitor 用戶端已驗證你的身分，確認後即可進入比賽。",
+    "expired": "此登入連結已失效",
+    "expired_hint": "請從 comMonitor 用戶端重新開啟比賽入口。",
+    "failed": "登入失敗",
+    "local_disabled": "本機密碼登入已關閉，請透過 comMonitor 登入。",
+    "missing_parameters": "登入連結缺少必要參數。",
+    "not_configured": "平台尚未設定 comMonitor 登入。",
+    "success": "登入成功",
+    "title": "透過 comMonitor 登入"
   },
   "title": {
     "confirm": "郵箱驗證",

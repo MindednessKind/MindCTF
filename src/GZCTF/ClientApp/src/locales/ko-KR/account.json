@@ -11,6 +11,7 @@
     "register": "회원가입",
     "reset": "비밀번호 재설정",
     "save_profile": "프로필 저장",
+    "sso_login": "comMonitor로 로그인",
     "update_email": "이메일 변경",
     "verify_account": "계정 인증"
   },
@@ -94,25 +95,25 @@
     }
   },
   "passkey": {
-    "failed": "패스키 요청을 완료하지 못했습니다.",
-    "title": "패스키",
-    "login": "패스키로 로그인",
-    "description": "지문, 얼굴 인식, 기기 PIN 또는 보안 키로 비밀번호 없이 로그인하세요.",
     "add": "패스키 추가",
-    "rename": "이름 변경",
-    "remove": "삭제",
-    "remove_confirm": "‘{{name}}’을(를) 삭제하시겠습니까? 이 패스키로는 더 이상 로그인할 수 없습니다.",
-    "name": "패스키 이름",
+    "already_registered": "이미 등록된 패스키입니다. 다른 인증 장치를 사용하세요.",
+    "cancelled": "패스키 요청이 취소되었거나 시간이 초과되었습니다. 다시 시도하세요.",
     "confirm_password": "패스키를 추가하려면 현재 비밀번호를 입력하세요.",
     "created": "추가 날짜: {{date}}",
-    "unnamed": "이름 없는 패스키",
-    "saved": "패스키를 저장했습니다.",
-    "removed": "패스키를 삭제했습니다.",
-    "unsupported": "패스키를 사용할 수 없습니다. 비밀번호로 로그인할 수 있습니다.",
-    "cancelled": "패스키 요청이 취소되었거나 시간이 초과되었습니다. 다시 시도하세요.",
-    "already_registered": "이미 등록된 패스키입니다. 다른 인증 장치를 사용하세요.",
+    "description": "지문, 얼굴 인식, 기기 PIN 또는 보안 키로 비밀번호 없이 로그인하세요.",
+    "failed": "패스키 요청을 완료하지 못했습니다.",
+    "limit": "패스키는 최대 10개까지 등록할 수 있습니다.",
     "load_failed": "패스키를 불러오지 못했습니다. 이 대화 상자를 다시 열어 시도하세요.",
-    "limit": "패스키는 최대 10개까지 등록할 수 있습니다."
+    "login": "패스키로 로그인",
+    "name": "패스키 이름",
+    "remove": "삭제",
+    "remove_confirm": "‘{{name}}’을(를) 삭제하시겠습니까? 이 패스키로는 더 이상 로그인할 수 없습니다.",
+    "removed": "패스키를 삭제했습니다.",
+    "rename": "이름 변경",
+    "saved": "패스키를 저장했습니다.",
+    "title": "패스키",
+    "unnamed": "이름 없는 패스키",
+    "unsupported": "패스키를 사용할 수 없습니다. 비밀번호로 로그인할 수 있습니다."
   },
   "password": {
     "empty": "비밀번호를 입력해주세요.",
@@ -126,6 +127,19 @@
   "placeholder": {
     "bio": "게으른 사람이네요! 아무것도 적혀있지 않습니다.",
     "computing": "잠시만 기다려주세요..."
+  },
+  "sso": {
+    "back_to_login": "로그인으로 돌아가기",
+    "confirm": "대회 입장",
+    "description": "comMonitor 클라이언트가 신원을 확인했습니다. 확인하면 대회에 입장합니다.",
+    "expired": "이 로그인 링크는 더 이상 유효하지 않습니다",
+    "expired_hint": "comMonitor 클라이언트에서 대회 입장 링크를 다시 여세요.",
+    "failed": "로그인 실패",
+    "local_disabled": "로컬 비밀번호 로그인이 비활성화되었습니다. comMonitor를 통해 로그인하세요.",
+    "missing_parameters": "로그인 링크에 필요한 매개변수가 없습니다.",
+    "not_configured": "플랫폼에 comMonitor 로그인이 설정되지 않았습니다.",
+    "success": "로그인되었습니다",
+    "title": "comMonitor로 로그인"
   },
   "title": {
     "confirm": "이메일 인증",

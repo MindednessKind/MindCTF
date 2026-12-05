@@ -421,6 +421,48 @@
           "label": "Eslogan de la Plataforma"
         },
         "title": "Configuraciones de la Plataforma"
+      },
+      "sso": {
+        "allowlist": {
+          "description": "contestantId de comMonitor separados por comas. Vacío = todos.",
+          "label": "Lista de participantes permitidos"
+        },
+        "disable_admin_local": {
+          "description": "Los administradores solo podrán entrar por SSO. La variable de entorno GZCTF_ALLOW_LOCAL_ADMIN_LOGIN lo restaura en una emergencia.",
+          "label": "Desactivar el inicio local para administradores"
+        },
+        "entry_ticket_lifetime": {
+          "description": "Cuánto tiempo sigue siendo utilizable un enlace de entrada tras abrirlo.",
+          "label": "Duración del ticket de entrada (s)"
+        },
+        "exchange_timeout": {
+          "description": "Tiempo de espera de la solicitud exchange a comMonitor.",
+          "label": "Tiempo de espera de exchange (s)"
+        },
+        "expected_contest": {
+          "description": "Rechazar inicios de sesión de otra competición. Vacío = sin restricción.",
+          "label": "ID de competición esperado"
+        },
+        "insecure_tls": {
+          "description": "Aceptar certificados autofirmados de comMonitor-Server. Solo para desarrollo.",
+          "label": "Aceptar TLS inseguro"
+        },
+        "local_login": {
+          "description": "Los administradores y usuarios existentes pueden usar una contraseña.",
+          "label": "Permitir inicio de sesión con contraseña"
+        },
+        "platform_key": {
+          "description": "Debe coincidir con PLATFORM_KEY en comMonitor-Server. Deje la máscara para conservar el valor guardado.",
+          "label": "Clave de plataforma"
+        },
+        "server_url": {
+          "description": "URL base para la llamada exchange, por ejemplo https://monitor.example.edu",
+          "label": "URL de comMonitor-Server"
+        },
+        "sso_only": {
+          "description": "Los participantes inician sesión solo mediante comMonitor; el registro abierto se desactiva.",
+          "label": "Solo inicio de sesión SSO"
+        }
       }
     },
     "show_all": "Mostrar Todo",
@@ -582,7 +624,8 @@
       "logo": {
         "custom": "Logo personalizado",
         "default": "Usar icono GZCTF"
-      }
+      },
+      "sso_allowlist": "id-1, id-2"
     },
     "teams": {
       "search": "Buscar por nombre"

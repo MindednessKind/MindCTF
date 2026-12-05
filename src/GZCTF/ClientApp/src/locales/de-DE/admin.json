@@ -421,6 +421,48 @@
           "label": "Plattform-Slogan"
         },
         "title": "Plattform-Einstellungen"
+      },
+      "sso": {
+        "allowlist": {
+          "description": "Kommagetrennte comMonitor contestantIds. Leer erlaubt alle.",
+          "label": "Teilnehmer-Allowlist"
+        },
+        "disable_admin_local": {
+          "description": "Administratoren melden sich dann nur per SSO an. Die Umgebungsvariable GZCTF_ALLOW_LOCAL_ADMIN_LOGIN stellt sie im Notfall wieder her.",
+          "label": "Lokale Anmeldung für Admins deaktivieren"
+        },
+        "entry_ticket_lifetime": {
+          "description": "Wie lange ein Einstiegslink nach dem Öffnen nutzbar bleibt.",
+          "label": "Lebensdauer des Einstiegstickets (s)"
+        },
+        "exchange_timeout": {
+          "description": "Timeout für die comMonitor-Exchange-Anfrage.",
+          "label": "Exchange-Timeout (s)"
+        },
+        "expected_contest": {
+          "description": "Anmeldungen aus anderen Wettbewerben ablehnen. Leer bedeutet keine Einschränkung.",
+          "label": "Erwartete Wettbewerbs-ID"
+        },
+        "insecure_tls": {
+          "description": "Selbstsignierte Zertifikate von comMonitor-Server akzeptieren. Nur für die Entwicklung.",
+          "label": "Unsicheres TLS akzeptieren"
+        },
+        "local_login": {
+          "description": "Administratoren und bestehende Benutzer können ein Passwort verwenden.",
+          "label": "Lokale Passwortanmeldung erlauben"
+        },
+        "platform_key": {
+          "description": "Muss mit PLATFORM_KEY auf comMonitor-Server übereinstimmen. Maske unverändert lassen, um den gespeicherten Wert zu behalten.",
+          "label": "Plattformschlüssel"
+        },
+        "server_url": {
+          "description": "Basis-URL für den Exchange-Aufruf, z. B. https://monitor.example.edu",
+          "label": "comMonitor-Server-URL"
+        },
+        "sso_only": {
+          "description": "Teilnehmer melden sich nur über comMonitor an; die offene Registrierung wird deaktiviert.",
+          "label": "Nur SSO-Anmeldung"
+        }
       }
     },
     "show_all": "Alle anzeigen",
@@ -582,7 +624,8 @@
       "logo": {
         "custom": "Benutzerdefiniertes Logo",
         "default": "GZCTF-Icon verwenden"
-      }
+      },
+      "sso_allowlist": "id-1, id-2"
     },
     "teams": {
       "search": "Nach Namen suchen"

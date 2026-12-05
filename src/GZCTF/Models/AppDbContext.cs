@@ -41,6 +41,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) :
     public DbSet<ExerciseDependency> ExerciseDependencies { get; set; } = null!;
     public DbSet<DataProtectionKey> DataProtectionKeys { get; set; } = null!;
     public DbSet<ApiToken> ApiTokens { get; set; } = null!;
+    public DbSet<UserSsoBinding> UserSsoBindings { get; set; } = null!;
+    public DbSet<SsoEntryTicket> SsoEntryTickets { get; set; } = null!;
 
     private static ValueConverter<T?, string> GetJsonConverter<T>() where T : class, new() =>
         new(
@@ -146,6 +148,14 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) :
                         .WithMany(g => g.Participations)
                         .HasForeignKey(p => p.GameId)
                 );
+        });
+
+        builder.Entity<UserSsoBinding>(entity =>
+        {
+            entity.HasOne(e => e.User)
+                .WithMany()
+                .HasForeignKey(e => e.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
         });
 
         builder.Entity<Post>(entity =>

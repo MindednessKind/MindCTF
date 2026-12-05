@@ -1133,4 +1133,16 @@
   <data name="Model_PasskeyNameTooLong" xml:space="preserve">
     <value>패스키 이름은 {1}자를 초과할 수 없습니다</value>
   </data>
+  <data name="Sso_EntryExpired" xml:space="preserve">
+    <value>이 로그인 링크는 만료되었거나 이미 사용되었습니다. comMonitor에서 입장 링크를 다시 여세요.</value>
+  </data>
+  <data name="Sso_ExchangeFailed" xml:space="preserve">
+    <value>comMonitor가 이 로그인을 검증하지 못했습니다.</value>
+  </data>
+  <data name="Sso_AccountFailed" xml:space="preserve">
+    <value>이 대회용 계정을 준비하지 못했습니다.</value>
+  </data>
+  <data name="Sso_LocalLoginDisabled" xml:space="preserve">
+    <value>로컬 비밀번호 로그인이 비활성화되었습니다. comMonitor를 통해 로그인하세요.</value>
+  </data>
 </root>

@@ -21,4 +21,9 @@ public class ConfigEditModel
     /// Game policy
     /// </summary>
     public ContainerPolicy? ContainerPolicy { get; set; }
+
+    /// <summary>
+    /// SSO (comMonitor) configuration
+    /// </summary>
+    public SsoConfig? SsoConfig { get; set; }
 }

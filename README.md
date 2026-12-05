@@ -79,6 +79,18 @@ MindCTF adds an in-process plugin system on top of GZCTF:
 
 > Plugins are trusted code that runs with server permissions. Only install plugins you trust.
 
+## SSO 🔐
+
+MindCTF can require contestants to sign in through the comMonitor client instead of
+platform-local passwords:
+
+- The comMonitor agent opens a one-time platform entry link; the server verifies it with
+  comMonitor-Server's `platform/exchange` endpoint and creates or binds the account.
+- Administrators keep local password login by default, with an environment-variable
+  emergency override.
+- Configure it under **Admin → Settings → SSO**. See [SSO.md](./SSO.md) for the flow,
+  configuration and account rules.
+
 ## Getting Started 🚀
 
 Please refer to the [GZCTF documentation](https://gzctf.gzti.me/) for deployment, configuration and administration. The source tree in [`src/`](./src) contains the ASP.NET Core backend and the web frontend.

@@ -421,6 +421,48 @@
           "label": "Слоган"
         },
         "title": "Настройки платформы"
+      },
+      "sso": {
+        "allowlist": {
+          "description": "comMonitor contestantId через запятую. Пусто — разрешены все.",
+          "label": "Список допущенных участников"
+        },
+        "disable_admin_local": {
+          "description": "Администраторы тоже входят только через SSO. В экстренном случае вернуть вход можно переменной GZCTF_ALLOW_LOCAL_ADMIN_LOGIN.",
+          "label": "Отключить локальный вход для админов"
+        },
+        "entry_ticket_lifetime": {
+          "description": "Сколько ссылка входа остаётся рабочей после открытия.",
+          "label": "Время жизни тикета входа (с)"
+        },
+        "exchange_timeout": {
+          "description": "Таймаут запроса к comMonitor exchange.",
+          "label": "Таймаут exchange (с)"
+        },
+        "expected_contest": {
+          "description": "Отклонять вход из другого соревнования. Пусто — без ограничений.",
+          "label": "Ожидаемый ID соревнования"
+        },
+        "insecure_tls": {
+          "description": "Принимать самоподписанные сертификаты comMonitor-Server. Только для разработки.",
+          "label": "Принимать небезопасный TLS"
+        },
+        "local_login": {
+          "description": "Администраторы и существующие пользователи могут входить по паролю.",
+          "label": "Разрешить вход по паролю"
+        },
+        "platform_key": {
+          "description": "Должен совпадать с PLATFORM_KEY на comMonitor-Server. Оставьте маску, чтобы сохранить текущее значение.",
+          "label": "Ключ платформы"
+        },
+        "server_url": {
+          "description": "Базовый URL для вызова exchange, например https://monitor.example.edu",
+          "label": "URL comMonitor-Server"
+        },
+        "sso_only": {
+          "description": "Участники входят только через comMonitor; открытая регистрация отключается.",
+          "label": "Только вход через SSO"
+        }
       }
     },
     "show_all": "Показать всё",
@@ -582,7 +624,8 @@
       "logo": {
         "custom": "Собственный логотип",
         "default": "Логотип GZCTF"
-      }
+      },
+      "sso_allowlist": "id-1, id-2"
     },
     "teams": {
       "search": "Поиск по названию"

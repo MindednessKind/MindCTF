@@ -63,11 +63,29 @@ public class AdminController(
         {
             AccountPolicy = serviceProvider.GetRequiredService<IOptionsSnapshot<AccountPolicy>>().Value,
             GlobalConfig = serviceProvider.GetRequiredService<IOptionsSnapshot<GlobalConfig>>().Value,
-            ContainerPolicy = serviceProvider.GetRequiredService<IOptionsSnapshot<ContainerPolicy>>().Value
+            ContainerPolicy = serviceProvider.GetRequiredService<IOptionsSnapshot<ContainerPolicy>>().Value,
+            SsoConfig = MaskSsoConfig(
+                serviceProvider.GetRequiredService<IOptionsSnapshot<Models.Internal.SsoConfig>>().Value)
         };
 
         return Ok(config);
     }
+
+    /// <summary>
+    /// Never return the platform key to the browser. A masked marker tells the UI a
+    /// value is stored without disclosing it.
+    /// </summary>
+    private static Models.Internal.SsoConfig MaskSsoConfig(Models.Internal.SsoConfig config) =>
+        new()
+        {
+            ServerUrl = config.ServerUrl,
+            PlatformKey = string.IsNullOrEmpty(config.PlatformKey) ? string.Empty : "********",
+            AllowedContestants = config.AllowedContestants,
+            ExpectedContestId = config.ExpectedContestId,
+            EntryTicketLifetimeSeconds = config.EntryTicketLifetimeSeconds,
+            ExchangeTimeoutSeconds = config.ExchangeTimeoutSeconds,
+            AllowInsecureTls = config.AllowInsecureTls
+        };
 
     /// <summary>
     /// Change configuration
@@ -86,6 +104,11 @@ public class AdminController(
         var global = serviceProvider.GetRequiredService<IOptionsSnapshot<GlobalConfig>>().Value;
         if (!global.ApiEncryption && model.GlobalConfig?.ApiEncryption is true)
             await configService.UpdateApiEncryptionKey(token);
+
+        // A masked platform key means "unchanged": keep the stored secret.
+        if (model.SsoConfig is { } sso && sso.PlatformKey == "********")
+            sso.PlatformKey =
+                serviceProvider.GetRequiredService<IOptionsSnapshot<Models.Internal.SsoConfig>>().Value.PlatformKey;
 
         // save all config properties
         foreach (var prop in typeof(ConfigEditModel).GetProperties())

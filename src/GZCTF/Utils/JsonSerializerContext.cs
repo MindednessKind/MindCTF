@@ -1,6 +1,7 @@
 ﻿using System.Net;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using GZCTF.Controllers;
 using GZCTF.Models.Internal;
 using GZCTF.Models.Request.Account;
 using GZCTF.Models.Request.Admin;
@@ -38,6 +39,8 @@ namespace GZCTF.Utils;
 [JsonSerializable(typeof(PluginInfoModel))]
 [JsonSerializable(typeof(PluginInfoModel[]))]
 [JsonSerializable(typeof(PluginToggleModel))]
+[JsonSerializable(typeof(SsoLoginResult))]
+[JsonSerializable(typeof(SsoEntryStatus))]
 [JsonSerializable(typeof(List<LocalFile>))]
 [JsonSerializable(typeof(PostDetailModel))]
 [JsonSerializable(typeof(GameInfoModel))]

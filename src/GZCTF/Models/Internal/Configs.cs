@@ -62,6 +62,63 @@ public class AccountPolicy
 }
 
 /// <summary>
+/// SSO (comMonitor) configuration
+/// </summary>
+public class SsoConfig
+{
+    /// <summary>
+    /// Base URL of comMonitor-Server, for example <c>https://monitor.example.edu</c>.
+    /// </summary>
+    /// <remarks>
+    /// The platform calls <c>POST {ServerUrl}/api/v1/auth/platform/exchange</c> to verify
+    /// a platform entry link.
+    /// </remarks>
+    public string ServerUrl { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Shared secret sent as the <c>X-Platform-Key</c> header.
+    /// </summary>
+    /// <remarks>
+    /// Never returned to clients. Configure it with the same value as comMonitor-Server's
+    /// <c>PLATFORM_KEY</c>.
+    /// </remarks>
+    public string PlatformKey { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Optional allow-list of comMonitor contestant IDs permitted to sign in.
+    /// </summary>
+    /// <remarks>
+    /// Empty means every contestant issued by comMonitor may sign in. Values are
+    /// separated by commas or newlines. This is the "auto-create + allow-list" mode.
+    /// </remarks>
+    public string AllowedContestants { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Reject sign-ins whose contest ID is not the configured one.
+    /// </summary>
+    public string? ExpectedContestId { get; set; }
+
+    /// <summary>
+    /// Lifetime of a platform entry ticket in seconds.
+    /// </summary>
+    [Range(30, 1800, ErrorMessageResourceName = nameof(Resources.Program.Model_OutOfRange),
+        ErrorMessageResourceType = typeof(Resources.Program))]
+    public int EntryTicketLifetimeSeconds { get; set; } = 300;
+
+    /// <summary>
+    /// Request timeout for the comMonitor exchange call in seconds.
+    /// </summary>
+    [Range(1, 60, ErrorMessageResourceName = nameof(Resources.Program.Model_OutOfRange),
+        ErrorMessageResourceType = typeof(Resources.Program))]
+    public int ExchangeTimeoutSeconds { get; set; } = 10;
+
+    /// <summary>
+    /// Accept self-signed certificates from comMonitor-Server. For development only.
+    /// </summary>
+    public bool AllowInsecureTls { get; set; }
+}
+
+/// <summary>
 /// Container policy
 /// </summary>
 public class ContainerPolicy
@@ -284,6 +341,30 @@ public class GlobalConfig
     /// </summary>
     [JsonIgnore]
     public string Platform => string.IsNullOrEmpty(Title) ? "GZ::CTF" : $"{Title}::CTF";
+
+    /// <summary>
+    /// Whether contestants must sign in through comMonitor SSO.
+    /// </summary>
+    [CacheFlush(CacheKey.ClientConfig)]
+    public bool SsoOnlyLogin { get; set; }
+
+    /// <summary>
+    /// Whether local password login is available to anyone at all.
+    /// </summary>
+    [CacheFlush(CacheKey.ClientConfig)]
+    public bool LocalLoginEnabled { get; set; } = true;
+
+    /// <summary>
+    /// Also disable local password login for administrators.
+    /// </summary>
+    /// <remarks>
+    /// An emergency override remains: when the environment variable
+    /// <c>GZCTF_ALLOW_LOCAL_ADMIN_LOGIN=1</c> is set, administrator password login is
+    /// accepted even if this switch is on, so the platform stays operable when
+    /// comMonitor is unavailable.
+    /// </remarks>
+    [CacheFlush(CacheKey.ClientConfig)]
+    public bool DisableAdminLocalLogin { get; set; }
 }
 
 /// <summary>
@@ -333,6 +414,16 @@ public partial class ClientConfig
     public int DefaultLifetime { get; set; } = 120;
 
     /// <summary>
+    /// Whether contestants must sign in through comMonitor SSO.
+    /// </summary>
+    public bool SsoOnlyLogin { get; set; }
+
+    /// <summary>
+    /// Whether local password login is available to anyone at all.
+    /// </summary>
+    public bool LocalLoginEnabled { get; set; } = true;
+
+    /// <summary>
     /// Extension duration for each renewal in minutes
     /// </summary>
     public int ExtensionDuration { get; set; } = 120;
@@ -365,7 +456,9 @@ public partial class ClientConfig
             PortMapping = containerProvider.PortMappingType,
             DefaultLifetime = containerPolicy.DefaultLifetime,
             ExtensionDuration = containerPolicy.ExtensionDuration,
-            RenewalWindow = containerPolicy.RenewalWindow
+            RenewalWindow = containerPolicy.RenewalWindow,
+            SsoOnlyLogin = globalConfig.SsoOnlyLogin,
+            LocalLoginEnabled = globalConfig.LocalLoginEnabled
         };
 }
 

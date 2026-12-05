@@ -31,7 +31,7 @@ import { getInputNumber, showErrorMsg } from '@Utils/Shared'
 import { IMAGE_MIME_TYPES } from '@Utils/Shared'
 import { OnceSWRConfig, useCaptchaConfig, useConfig } from '@Hooks/useConfig'
 import { useSyncOnChange } from '@Hooks/useSyncOnChange'
-import api, { AccountPolicy, ConfigEditModel, ContainerPolicy, GlobalConfig } from '@Api'
+import api, { AccountPolicy, ConfigEditModel, ContainerPolicy, GlobalConfig, SsoConfig } from '@Api'
 import misc from '@Styles/Misc.module.css'
 
 const Configs: FC = () => {
@@ -43,6 +43,7 @@ const Configs: FC = () => {
   const [globalConfig, setGlobalConfig] = useState<GlobalConfig | null | undefined>(configs?.globalConfig)
   const [accountPolicy, setAccountPolicy] = useState<AccountPolicy | null | undefined>(configs?.accountPolicy)
   const [containerPolicy, setContainerPolicy] = useState<ContainerPolicy | null | undefined>(configs?.containerPolicy)
+  const [ssoConfig, setSsoConfig] = useState<SsoConfig | null | undefined>(configs?.ssoConfig)
   const [color, setColor] = useState<string | undefined | null>(configs?.globalConfig?.customTheme)
   const [logoFile, setLogoFile] = useState<File | null>(null)
 
@@ -56,6 +57,7 @@ const Configs: FC = () => {
       setContainerPolicy(configs.containerPolicy)
       setGlobalConfig(configs.globalConfig)
       setAccountPolicy(configs.accountPolicy)
+      setSsoConfig(configs.ssoConfig)
       setColor(configs.globalConfig?.customTheme)
     }
   })
@@ -115,6 +117,7 @@ const Configs: FC = () => {
             },
             accountPolicy,
             containerPolicy,
+            ssoConfig,
           })
           setSaved(false)
           setTimeout(() => {
@@ -390,6 +393,114 @@ const Configs: FC = () => {
               }
             />
           </SimpleGrid>
+        </Stack>
+        <Stack gap="sm">
+          <Title order={2}>{t('admin.content.settings.sso.title')}</Title>
+          <Divider />
+          <SimpleGrid cols={4} className={misc.alignCenter}>
+            <Switch
+              checked={globalConfig?.ssoOnlyLogin ?? false}
+              disabled={disabled}
+              label={SwitchLabel(
+                t('admin.content.settings.sso.sso_only.label'),
+                t('admin.content.settings.sso.sso_only.description')
+              )}
+              onChange={(e) => setGlobalConfig({ ...globalConfig, ssoOnlyLogin: e.currentTarget.checked })}
+            />
+            <Switch
+              checked={globalConfig?.localLoginEnabled ?? true}
+              disabled={disabled}
+              label={SwitchLabel(
+                t('admin.content.settings.sso.local_login.label'),
+                t('admin.content.settings.sso.local_login.description')
+              )}
+              onChange={(e) => setGlobalConfig({ ...globalConfig, localLoginEnabled: e.currentTarget.checked })}
+            />
+            <Switch
+              checked={globalConfig?.disableAdminLocalLogin ?? false}
+              disabled={disabled}
+              label={SwitchLabel(
+                t('admin.content.settings.sso.disable_admin_local.label'),
+                t('admin.content.settings.sso.disable_admin_local.description')
+              )}
+              onChange={(e) =>
+                setGlobalConfig({ ...globalConfig, disableAdminLocalLogin: e.currentTarget.checked })
+              }
+            />
+          </SimpleGrid>
+          <SimpleGrid cols={2}>
+            <TextInput
+              label={t('admin.content.settings.sso.server_url.label')}
+              description={t('admin.content.settings.sso.server_url.description')}
+              placeholder="https://monitor.example.edu"
+              disabled={disabled}
+              value={ssoConfig?.serverUrl ?? ''}
+              onChange={(e) => setSsoConfig({ ...ssoConfig, serverUrl: e.currentTarget.value })}
+            />
+            <TextInput
+              label={t('admin.content.settings.sso.platform_key.label')}
+              description={t('admin.content.settings.sso.platform_key.description')}
+              placeholder="********"
+              type="password"
+              disabled={disabled}
+              value={ssoConfig?.platformKey ?? ''}
+              onChange={(e) => setSsoConfig({ ...ssoConfig, platformKey: e.currentTarget.value })}
+            />
+          </SimpleGrid>
+          <SimpleGrid cols={3}>
+            <NumberInput
+              label={t('admin.content.settings.sso.entry_ticket_lifetime.label')}
+              description={t('admin.content.settings.sso.entry_ticket_lifetime.description')}
+              placeholder="300"
+              min={30}
+              max={1800}
+              disabled={disabled}
+              value={ssoConfig?.entryTicketLifetimeSeconds ?? 300}
+              onChange={(e) => {
+                const number = getInputNumber(e)
+                if (isNaN(number)) return
+                setSsoConfig({ ...ssoConfig, entryTicketLifetimeSeconds: number })
+              }}
+            />
+            <NumberInput
+              label={t('admin.content.settings.sso.exchange_timeout.label')}
+              description={t('admin.content.settings.sso.exchange_timeout.description')}
+              placeholder="10"
+              min={1}
+              max={60}
+              disabled={disabled}
+              value={ssoConfig?.exchangeTimeoutSeconds ?? 10}
+              onChange={(e) => {
+                const number = getInputNumber(e)
+                if (isNaN(number)) return
+                setSsoConfig({ ...ssoConfig, exchangeTimeoutSeconds: number })
+              }}
+            />
+            <TextInput
+              label={t('admin.content.settings.sso.expected_contest.label')}
+              description={t('admin.content.settings.sso.expected_contest.description')}
+              disabled={disabled}
+              value={ssoConfig?.expectedContestId ?? ''}
+              onChange={(e) => setSsoConfig({ ...ssoConfig, expectedContestId: e.currentTarget.value })}
+            />
+          </SimpleGrid>
+          <TextInput
+            label={t('admin.content.settings.sso.allowlist.label')}
+            description={t('admin.content.settings.sso.allowlist.description')}
+            placeholder={t('admin.placeholder.settings.sso_allowlist')}
+            disabled={disabled}
+            value={ssoConfig?.allowedContestants ?? ''}
+            onChange={(e) => setSsoConfig({ ...ssoConfig, allowedContestants: e.currentTarget.value })}
+          />
+          <Switch
+            checked={ssoConfig?.allowInsecureTls ?? false}
+            disabled={disabled}
+            label={SwitchLabel(
+              t('admin.content.settings.sso.insecure_tls.label'),
+              t('admin.content.settings.sso.insecure_tls.description')
+            )}
+            onChange={(e) => setSsoConfig({ ...ssoConfig, allowInsecureTls: e.currentTarget.checked })}
+          />
         </Stack>
       </Stack>
     </AdminPage>

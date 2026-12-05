@@ -11,6 +11,7 @@
     "register": "Registrieren",
     "reset": "Passwort zurücksetzen",
     "save_profile": "Profil speichern",
+    "sso_login": "Mit comMonitor anmelden",
     "update_email": "E-Mail ändern",
     "verify_account": "Konto verifizieren"
   },
@@ -94,25 +95,25 @@
     }
   },
   "passkey": {
-    "failed": "Die Passkey-Anfrage konnte nicht abgeschlossen werden.",
-    "title": "Passkeys",
-    "login": "Mit Passkey anmelden",
-    "description": "Melde dich mit Fingerabdruck, Gesichtserkennung, Geräte-PIN oder Sicherheitsschlüssel ohne Passwort an.",
     "add": "Passkey hinzufügen",
-    "rename": "Umbenennen",
-    "remove": "Entfernen",
-    "remove_confirm": "„{{name}}“ entfernen? Du kannst dich mit diesem Passkey nicht mehr anmelden.",
-    "name": "Passkey-Name",
+    "already_registered": "Dieser Passkey ist bereits registriert. Verwende einen anderen Authentifikator.",
+    "cancelled": "Die Passkey-Anfrage wurde abgebrochen oder ist abgelaufen. Bitte versuche es erneut.",
     "confirm_password": "Bestätige dein aktuelles Passwort, um einen Passkey hinzuzufügen.",
     "created": "Hinzugefügt am {{date}}",
-    "unnamed": "Unbenannter Passkey",
-    "saved": "Passkey gespeichert.",
-    "removed": "Passkey entfernt.",
-    "unsupported": "Passkeys sind nicht verfügbar. Du kannst dich weiterhin mit deinem Passwort anmelden.",
-    "cancelled": "Die Passkey-Anfrage wurde abgebrochen oder ist abgelaufen. Bitte versuche es erneut.",
-    "already_registered": "Dieser Passkey ist bereits registriert. Verwende einen anderen Authentifikator.",
+    "description": "Melde dich mit Fingerabdruck, Gesichtserkennung, Geräte-PIN oder Sicherheitsschlüssel ohne Passwort an.",
+    "failed": "Die Passkey-Anfrage konnte nicht abgeschlossen werden.",
+    "limit": "Du kannst bis zu 10 Passkeys registrieren.",
     "load_failed": "Passkeys konnten nicht geladen werden. Öffne diesen Dialog erneut, um es noch einmal zu versuchen.",
-    "limit": "Du kannst bis zu 10 Passkeys registrieren."
+    "login": "Mit Passkey anmelden",
+    "name": "Passkey-Name",
+    "remove": "Entfernen",
+    "remove_confirm": "„{{name}}“ entfernen? Du kannst dich mit diesem Passkey nicht mehr anmelden.",
+    "removed": "Passkey entfernt.",
+    "rename": "Umbenennen",
+    "saved": "Passkey gespeichert.",
+    "title": "Passkeys",
+    "unnamed": "Unbenannter Passkey",
+    "unsupported": "Passkeys sind nicht verfügbar. Du kannst dich weiterhin mit deinem Passwort anmelden."
   },
   "password": {
     "empty": "Passwort darf nicht leer sein",
@@ -126,6 +127,19 @@
   "placeholder": {
     "bio": "Diese Person ist faul, nichts geschrieben",
     "computing": "Bitte warte einen Moment während der Berechnung..."
+  },
+  "sso": {
+    "back_to_login": "Zurück zur Anmeldung",
+    "confirm": "Wettbewerb betreten",
+    "description": "Der comMonitor-Client hat Ihre Identität bestätigt. Bestätigen Sie, um am Wettbewerb teilzunehmen.",
+    "expired": "Dieser Anmeldelink ist nicht mehr gültig",
+    "expired_hint": "Öffnen Sie den Wettbewerbseinstieg erneut im comMonitor-Client.",
+    "failed": "Anmeldung fehlgeschlagen",
+    "local_disabled": "Die lokale Passwortanmeldung ist deaktiviert. Melden Sie sich über comMonitor an.",
+    "missing_parameters": "Dem Anmeldelink fehlen erforderliche Parameter.",
+    "not_configured": "Die Plattform ist noch nicht für die comMonitor-Anmeldung konfiguriert.",
+    "success": "Angemeldet",
+    "title": "Über comMonitor anmelden"
   },
   "title": {
     "confirm": "E-Mail-Verifizierung",

@@ -101,4 +101,9 @@ public static class Limits
     /// 分组名称最大长度
     /// </summary>
     public const int MaxDivisionNameLength = 31;
+
+    /// <summary>
+    /// SSO 外部身份标识最大长度（comMonitor contestantId / contestId / deviceId）
+    /// </summary>
+    public const int MaxSsoSubjectLength = 128;
 }

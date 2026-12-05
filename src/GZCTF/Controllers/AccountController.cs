@@ -1,4 +1,5 @@
 ﻿using System.Net.Mime;
+using GZCTF.Extensions.Startup;
 using GZCTF.Middlewares;
 using GZCTF.Models.Internal;
 using GZCTF.Models.Request.Account;
@@ -33,7 +34,8 @@ public class AccountController(
     SignInManager<UserInfo> signInManager,
     ILogger<AccountController> logger,
     IStringLocalizer<Program> localizer,
-    IPluginEventBus pluginEventBus) : ControllerBase
+    IPluginEventBus pluginEventBus,
+    IServiceProvider services) : ControllerBase
 {
     /// <summary>
     /// User registration
@@ -51,6 +53,11 @@ public class AccountController(
     [ProducesResponseType(typeof(RequestResponse), StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> Register([FromBody] RegisterModel model, CancellationToken token = default)
     {
+        // In SSO-only mode accounts are created by comMonitor sign-in, so open
+        // registration must not bypass the contestant allow-list.
+        if (globalConfig.Value.SsoOnlyLogin)
+            return BadRequest(new RequestResponse(localizer[nameof(Resources.Program.Account_RegisterNotEnabled)]));
+
         if (!accountPolicy.Value.AllowRegister)
             return BadRequest(new RequestResponse(localizer[nameof(Resources.Program.Account_RegisterNotEnabled)]));
 
@@ -311,6 +318,10 @@ public class AccountController(
         if (user.Role == Role.Banned)
             return Unauthorized(new RequestResponse(localizer[nameof(Resources.Program.Account_UserDisabled)],
                 StatusCodes.Status401Unauthorized));
+
+        if (services.IsLocalLoginBlocked(user.Role))
+            return BadRequest(new RequestResponse(localizer["Sso_LocalLoginDisabled"],
+                StatusCodes.Status400BadRequest));
 
         user.LastSignedInUtc = DateTimeOffset.UtcNow;
         user.UpdateByHttpContext(HttpContext);

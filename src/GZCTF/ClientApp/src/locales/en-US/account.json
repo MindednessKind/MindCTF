@@ -11,6 +11,7 @@
     "register": "Register",
     "reset": "Reset Password",
     "save_profile": "Save Profile",
+    "sso_login": "Sign in with comMonitor",
     "update_email": "Change Email",
     "verify_account": "Verify Account"
   },
@@ -93,6 +94,27 @@
       "success": "Account has been verified, please login"
     }
   },
+  "passkey": {
+    "add": "Add passkey",
+    "already_registered": "This passkey is already registered. Try a different authenticator.",
+    "cancelled": "The passkey request was cancelled or timed out. Please try again.",
+    "confirm_password": "Confirm your current password to add a passkey.",
+    "created": "Added {{date}}",
+    "description": "Use your fingerprint, face, device PIN, or security key to sign in without a password.",
+    "failed": "The passkey request could not be completed.",
+    "limit": "You can register up to 10 passkeys.",
+    "load_failed": "Could not load your passkeys. Please reopen this dialog to try again.",
+    "login": "Login with a passkey",
+    "name": "Passkey name",
+    "remove": "Remove",
+    "remove_confirm": "Remove \"{{name}}\"? You will no longer be able to sign in with this passkey.",
+    "removed": "Passkey removed.",
+    "rename": "Rename",
+    "saved": "Passkey saved.",
+    "title": "Passkeys",
+    "unnamed": "Unnamed passkey",
+    "unsupported": "Passkeys are unavailable. You can still sign in with your password."
+  },
   "password": {
     "empty": "Password cannot be empty",
     "include_lowercase": "Include lower case letters",
@@ -106,6 +128,19 @@
     "bio": "This person is lazy, nothing written",
     "computing": "Please wait a moment while computing..."
   },
+  "sso": {
+    "back_to_login": "Back to sign-in",
+    "confirm": "Enter contest",
+    "description": "Your identity has been verified by the comMonitor client. Confirm to enter the contest.",
+    "expired": "This sign-in link is no longer valid",
+    "expired_hint": "Reopen the contest entry from the comMonitor client.",
+    "failed": "Sign-in failed",
+    "local_disabled": "Local password sign-in is disabled. Sign in through comMonitor.",
+    "missing_parameters": "The sign-in link is missing required parameters.",
+    "not_configured": "The platform has not been configured for comMonitor sign-in yet.",
+    "success": "Signed in",
+    "title": "Sign in with comMonitor"
+  },
   "title": {
     "confirm": "Email Verification",
     "login": "Login",
@@ -115,26 +150,5 @@
     "reset": "Reset password",
     "verify": "Account Verification",
     "verify_email": "Email Verification Pending"
-  },
-  "passkey": {
-    "failed": "The passkey request could not be completed.",
-    "title": "Passkeys",
-    "login": "Login with a passkey",
-    "description": "Use your fingerprint, face, device PIN, or security key to sign in without a password.",
-    "add": "Add passkey",
-    "rename": "Rename",
-    "remove": "Remove",
-    "remove_confirm": "Remove \"{{name}}\"? You will no longer be able to sign in with this passkey.",
-    "name": "Passkey name",
-    "confirm_password": "Confirm your current password to add a passkey.",
-    "created": "Added {{date}}",
-    "unnamed": "Unnamed passkey",
-    "saved": "Passkey saved.",
-    "removed": "Passkey removed.",
-    "unsupported": "Passkeys are unavailable. You can still sign in with your password.",
-    "cancelled": "The passkey request was cancelled or timed out. Please try again.",
-    "already_registered": "This passkey is already registered. Try a different authenticator.",
-    "load_failed": "Could not load your passkeys. Please reopen this dialog to try again.",
-    "limit": "You can register up to 10 passkeys."
   }
 }
