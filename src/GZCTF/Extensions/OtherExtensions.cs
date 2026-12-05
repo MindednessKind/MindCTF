@@ -1,5 +1,6 @@
 ﻿using System.Net;
 using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
 
 namespace GZCTF.Extensions;
 
@@ -62,6 +63,10 @@ internal static class JsonSerializerOptionsExtensions
         public void ConfigCustomSerializerOptions()
         {
             options.TypeInfoResolverChain.Insert(0, AppJsonSerializerContext.Default);
+            // Plugins and future dynamically registered controllers may return types that are
+            // not part of the compile-time source-generated context. Fall back to reflection
+            // for those types instead of failing serialization.
+            options.TypeInfoResolverChain.Add(new DefaultJsonTypeInfoResolver());
             options.Converters.Add(new DateTimeOffsetJsonConverter());
             options.Converters.Add(new IPAddressJsonConverter());
         }

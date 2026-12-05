@@ -23,6 +23,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\GZCTF\GZCTF.csproj" />
+    <ProjectReference Include="..\MindCTF.Plugins.Sample\MindCTF.Plugins.Sample.csproj" />
     <None Include="..\GZCTF\appsettings*" />
   </ItemGroup>
 </Project>

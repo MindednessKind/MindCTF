@@ -593,6 +593,25 @@
       "student_id": "00000000"
     }
   },
+  "plugins": {
+    "author": "Autor",
+    "empty": "No hay complementos instalados.",
+    "enabled": "Habilitado",
+    "error": "Error",
+    "loaded": "Cargado",
+    "name": "Complemento",
+    "not_loaded": "No cargado",
+    "notification": {
+      "disabled": "Complemento deshabilitado.",
+      "enabled": "Complemento habilitado.",
+      "failed": "No se pudo actualizar el complemento."
+    },
+    "restart_hint": "Los cambios se aplican de inmediato a los complementos habilitados al iniciar. Habilitar un complemento deshabilitado al iniciar requiere reiniciar el servidor para registrar sus servicios, tareas en segundo plano, hooks de eventos y rutas HTTP.",
+    "services_not_registered": "Servicios no registrados",
+    "services_registered": "Servicios registrados",
+    "status": "Estado",
+    "version": "Versión"
+  },
   "tab": {
     "games": {
       "challenges": "Desafíos",
@@ -605,6 +624,7 @@
     },
     "instances": "Instancias",
     "logs": "Registros",
+    "plugins": "Complementos",
     "settings": "Configuración",
     "teams": "Equipos",
     "users": "Usuarios"

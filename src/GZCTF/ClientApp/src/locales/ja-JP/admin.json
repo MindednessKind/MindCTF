@@ -593,6 +593,25 @@
       "student_id": "00000000"
     }
   },
+  "plugins": {
+    "author": "作者",
+    "empty": "プラグインはインストールされていません。",
+    "enabled": "有効",
+    "error": "エラー",
+    "loaded": "読み込み済み",
+    "name": "プラグイン",
+    "not_loaded": "未読み込み",
+    "notification": {
+      "disabled": "プラグインを無効にしました。",
+      "enabled": "プラグインを有効にしました。",
+      "failed": "プラグインの更新に失敗しました。"
+    },
+    "restart_hint": "起動時に有効だったプラグインは即座に反映されます。起動時に無効だったプラグインを有効にした場合、サービス、バックグラウンドタスク、イベントフック、HTTP ルートの登録にはサーバーの再起動が必要です。",
+    "services_not_registered": "サービス未登録",
+    "services_registered": "サービス登録済み",
+    "status": "ステータス",
+    "version": "バージョン"
+  },
   "tab": {
     "games": {
       "challenges": "チャレンジ",
@@ -605,6 +624,7 @@
     },
     "instances": "インスタンス管理",
     "logs": "システムログ",
+    "plugins": "プラグイン",
     "settings": "システム設定",
     "teams": "チーム管理",
     "users": "ユーザー管理"

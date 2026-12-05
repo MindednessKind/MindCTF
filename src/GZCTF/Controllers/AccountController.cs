@@ -11,6 +11,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
+using MindCTF.Plugins;
 
 namespace GZCTF.Controllers;
 
@@ -31,7 +32,8 @@ public class AccountController(
     UserManager<UserInfo> userManager,
     SignInManager<UserInfo> signInManager,
     ILogger<AccountController> logger,
-    IStringLocalizer<Program> localizer) : ControllerBase
+    IStringLocalizer<Program> localizer,
+    IPluginEventBus pluginEventBus) : ControllerBase
 {
     /// <summary>
     /// User registration
@@ -81,6 +83,14 @@ public class AccountController(
 
             user = current;
         }
+
+        if (result.Succeeded)
+            await pluginEventBus.PublishAsync(new UserRegisteredEvent
+            {
+                UserId = user.Id,
+                UserName = user.UserName ?? string.Empty,
+                Email = user.Email ?? string.Empty
+            }, token);
 
         if (accountPolicy.Value.ActiveOnRegister)
         {

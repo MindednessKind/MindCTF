@@ -593,6 +593,25 @@
       "student_id": "00000000"
     }
   },
+  "plugins": {
+    "author": "작성자",
+    "empty": "설치된 플러그인이 없습니다.",
+    "enabled": "사용",
+    "error": "오류",
+    "loaded": "로드됨",
+    "name": "플러그인",
+    "not_loaded": "로드되지 않음",
+    "notification": {
+      "disabled": "플러그인이 비활성화되었습니다.",
+      "enabled": "플러그인이 활성화되었습니다.",
+      "failed": "플러그인 업데이트에 실패했습니다."
+    },
+    "restart_hint": "시작 시 활성화된 플러그인은 즉시 적용됩니다. 시작 시 비활성화된 플러그인을 활성화하려면 서비스, 백그라운드 작업, 이벤트 훅 및 HTTP 라우트 등록을 위해 서버를 재시작해야 합니다.",
+    "services_not_registered": "서비스 미등록",
+    "services_registered": "서비스 등록됨",
+    "status": "상태",
+    "version": "버전"
+  },
   "tab": {
     "games": {
       "challenges": "문제",
@@ -605,6 +624,7 @@
     },
     "instances": "인스턴스",
     "logs": "로그",
+    "plugins": "플러그인",
     "settings": "설정",
     "teams": "팀",
     "users": "사용자"

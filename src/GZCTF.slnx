@@ -18,6 +18,8 @@
   </Project>
   <Project Path="GZCTF.Test/GZCTF.Test.csproj" />
   <Project Path="GZCTF/GZCTF.csproj" />
+  <Project Path="MindCTF.Plugins.Abstractions/MindCTF.Plugins.Abstractions.csproj" />
+  <Project Path="MindCTF.Plugins.Sample/MindCTF.Plugins.Sample.csproj" />
   <Properties Name="MonoDevelopProperties">
     <Property Name="version" Value="1.9.0" />
   </Properties>

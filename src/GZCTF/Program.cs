@@ -43,6 +43,7 @@ builder.ConfigureTelemetry();
 builder.AddServiceConfigurations();
 builder.AddCustomServices();
 builder.AddWebServices();
+builder.AddPluginSystem();
 builder.AddDevelopmentServices();
 
 var app = builder.Build();

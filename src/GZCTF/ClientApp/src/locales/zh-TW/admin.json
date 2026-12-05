@@ -593,6 +593,25 @@
       "student_id": "00000000"
     }
   },
+  "plugins": {
+    "author": "作者",
+    "empty": "尚未安裝任何外掛。",
+    "enabled": "啟用",
+    "error": "錯誤",
+    "loaded": "已載入",
+    "name": "外掛",
+    "not_loaded": "未載入",
+    "notification": {
+      "disabled": "外掛已停用。",
+      "enabled": "外掛已啟用。",
+      "failed": "更新外掛失敗。"
+    },
+    "restart_hint": "對啟動時已啟用的外掛，啟用或停用會立即生效；若外掛在啟動時處於停用狀態，啟用後需重新啟動伺服器才能註冊其服務、背景工作、事件鉤子與 HTTP 路由。",
+    "services_not_registered": "服務未註冊",
+    "services_registered": "服務已註冊",
+    "status": "狀態",
+    "version": "版本"
+  },
   "tab": {
     "games": {
       "challenges": "題目管理",
@@ -605,6 +624,7 @@
     },
     "instances": "實例管理",
     "logs": "系統日誌",
+    "plugins": "外掛",
     "settings": "系統設置",
     "teams": "隊伍管理",
     "users": "用戶管理"

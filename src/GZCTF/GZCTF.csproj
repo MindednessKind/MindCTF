@@ -90,6 +90,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\MindCTF.Plugins.Abstractions\MindCTF.Plugins.Abstractions.csproj" />
+    <ProjectReference Include="..\MindCTF.Plugins.Sample\MindCTF.Plugins.Sample.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <ItemGroup>
     <InternalsVisibleTo Include="GZCTF.Test" />
   </ItemGroup>
 
@@ -166,6 +171,32 @@
         <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
       </ResolvedFileToPublish>
     </ItemGroup>
+  </Target>
+
+  <Target Name="CopySamplePluginToBuild" AfterTargets="Build"
+          Condition="Exists('..\MindCTF.Plugins.Sample\bin\$(Configuration)\net11.0\MindCTF.Plugins.Sample.dll')">
+    <ItemGroup>
+      <SamplePluginBuildFiles Include="..\MindCTF.Plugins.Sample\bin\$(Configuration)\net11.0\MindCTF.Plugins.Sample.dll" />
+      <SamplePluginBuildFiles Include="..\MindCTF.Plugins.Sample\bin\$(Configuration)\net11.0\MindCTF.Plugins.Sample.deps.json"
+                              Condition="Exists('..\MindCTF.Plugins.Sample\bin\$(Configuration)\net11.0\MindCTF.Plugins.Sample.deps.json')" />
+      <SamplePluginBuildFiles Include="..\MindCTF.Plugins.Sample\bin\$(Configuration)\net11.0\MindCTF.Plugins.Sample.pdb"
+                              Condition="Exists('..\MindCTF.Plugins.Sample\bin\$(Configuration)\net11.0\MindCTF.Plugins.Sample.pdb')" />
+    </ItemGroup>
+    <Copy SourceFiles="@(SamplePluginBuildFiles)" DestinationFolder="$(OutDir)plugins\SampleWebhook"
+          SkipUnchangedFiles="true" />
+  </Target>
+
+  <Target Name="CopySamplePluginToPublish" AfterTargets="Publish"
+          Condition="Exists('..\MindCTF.Plugins.Sample\bin\$(Configuration)\net11.0\MindCTF.Plugins.Sample.dll')">
+    <ItemGroup>
+      <SamplePluginPublishFiles Include="..\MindCTF.Plugins.Sample\bin\$(Configuration)\net11.0\MindCTF.Plugins.Sample.dll" />
+      <SamplePluginPublishFiles Include="..\MindCTF.Plugins.Sample\bin\$(Configuration)\net11.0\MindCTF.Plugins.Sample.deps.json"
+                                Condition="Exists('..\MindCTF.Plugins.Sample\bin\$(Configuration)\net11.0\MindCTF.Plugins.Sample.deps.json')" />
+      <SamplePluginPublishFiles Include="..\MindCTF.Plugins.Sample\bin\$(Configuration)\net11.0\MindCTF.Plugins.Sample.pdb"
+                                Condition="Exists('..\MindCTF.Plugins.Sample\bin\$(Configuration)\net11.0\MindCTF.Plugins.Sample.pdb')" />
+    </ItemGroup>
+    <Copy SourceFiles="@(SamplePluginPublishFiles)" DestinationFolder="$(PublishDir)plugins\SampleWebhook"
+          SkipUnchangedFiles="true" />
   </Target>
 
 </Project>

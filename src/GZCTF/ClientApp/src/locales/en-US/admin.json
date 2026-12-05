@@ -593,6 +593,25 @@
       "student_id": "00000000"
     }
   },
+  "plugins": {
+    "author": "Author",
+    "empty": "No plugins installed.",
+    "enabled": "Enabled",
+    "error": "Error",
+    "loaded": "Loaded",
+    "name": "Plugin",
+    "not_loaded": "Not loaded",
+    "notification": {
+      "disabled": "Plugin disabled.",
+      "enabled": "Plugin enabled.",
+      "failed": "Failed to update plugin."
+    },
+    "restart_hint": "Changes apply immediately to plugins that were enabled at startup. Enabling a plugin that was disabled at startup requires a server restart to register its services, background tasks, event handlers and HTTP routes.",
+    "services_not_registered": "Services not registered",
+    "services_registered": "Services registered",
+    "status": "Status",
+    "version": "Version"
+  },
   "tab": {
     "games": {
       "challenges": "Challenges",
@@ -605,6 +624,7 @@
     },
     "instances": "Instances",
     "logs": "Logs",
+    "plugins": "Plugins",
     "settings": "Settings",
     "teams": "Teams",
     "users": "Users"

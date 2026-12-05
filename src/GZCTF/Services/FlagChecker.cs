@@ -2,6 +2,7 @@
 using GZCTF.Repositories.Interface;
 using GZCTF.Services.Cache;
 using Microsoft.EntityFrameworkCore;
+using MindCTF.Plugins;
 
 namespace GZCTF.Services;
 
@@ -102,6 +103,8 @@ public class FlagChecker(
                     scope.ServiceProvider.GetRequiredService<IGameNoticeRepository>();
                 var submissionRepository =
                     scope.ServiceProvider.GetRequiredService<ISubmissionRepository>();
+                var pluginEventBus =
+                    scope.ServiceProvider.GetRequiredService<IPluginEventBus>();
 
                 try
                 {
@@ -181,6 +184,38 @@ public class FlagChecker(
 
                     item.Status = ans;
                     await submissionRepository.SendSubmission(item);
+
+                    await pluginEventBus.PublishAsync(new SubmissionCheckedEvent
+                    {
+                        SubmissionId = item.Id,
+                        GameId = item.GameId,
+                        GameTitle = item.Game?.Title ?? string.Empty,
+                        TeamId = item.TeamId,
+                        TeamName = item.TeamName,
+                        UserId = item.UserId,
+                        UserName = item.UserName,
+                        ChallengeId = item.ChallengeId,
+                        ChallengeTitle = item.ChallengeName,
+                        Answer = item.Answer,
+                        Result = ans.ToString(),
+                        Accepted = ans == AnswerResult.Accepted,
+                        SubmitTimeUtc = item.SubmitTimeUtc
+                    }, token);
+
+                    if (ans == AnswerResult.Accepted)
+                        await pluginEventBus.PublishAsync(new ChallengeSolvedEvent
+                        {
+                            SubmissionId = item.Id,
+                            GameId = item.GameId,
+                            GameTitle = item.Game?.Title ?? string.Empty,
+                            TeamId = item.TeamId,
+                            TeamName = item.TeamName,
+                            UserId = item.UserId,
+                            UserName = item.UserName,
+                            ChallengeId = item.ChallengeId,
+                            ChallengeTitle = item.ChallengeName,
+                            SubmitTimeUtc = item.SubmitTimeUtc
+                        }, token);
                 }
                 catch (DbUpdateConcurrencyException)
                 {

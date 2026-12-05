@@ -593,6 +593,25 @@
       "student_id": "00000000"
     }
   },
+  "plugins": {
+    "author": "作者",
+    "empty": "未安装任何插件。",
+    "enabled": "启用",
+    "error": "错误",
+    "loaded": "已加载",
+    "name": "插件",
+    "not_loaded": "未加载",
+    "notification": {
+      "disabled": "插件已禁用。",
+      "enabled": "插件已启用。",
+      "failed": "更新插件失败。"
+    },
+    "restart_hint": "对启动时已启用的插件，启用或禁用会立即生效；若插件在启动时处于禁用状态，启用后需重启服务器才能注册其服务、后台任务、事件钩子和 HTTP 路由。",
+    "services_not_registered": "服务未注册",
+    "services_registered": "服务已注册",
+    "status": "状态",
+    "version": "版本"
+  },
   "tab": {
     "games": {
       "challenges": "题目管理",
@@ -605,6 +624,7 @@
     },
     "instances": "实例管理",
     "logs": "系统日志",
+    "plugins": "插件",
     "settings": "系统设置",
     "teams": "队伍管理",
     "users": "用户管理"

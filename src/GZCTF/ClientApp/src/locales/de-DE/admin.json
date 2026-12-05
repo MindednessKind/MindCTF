@@ -593,6 +593,25 @@
       "student_id": "00000000"
     }
   },
+  "plugins": {
+    "author": "Autor",
+    "empty": "Keine Plugins installiert.",
+    "enabled": "Aktiviert",
+    "error": "Fehler",
+    "loaded": "Geladen",
+    "name": "Plugin",
+    "not_loaded": "Nicht geladen",
+    "notification": {
+      "disabled": "Plugin deaktiviert.",
+      "enabled": "Plugin aktiviert.",
+      "failed": "Plugin konnte nicht aktualisiert werden."
+    },
+    "restart_hint": "Änderungen gelten sofort für Plugins, die beim Start aktiviert waren. Das Aktivieren eines beim Start deaktivierten Plugins erfordert einen Serverneustart, um Dienste, Hintergrundaufgaben, Ereignis-Hooks und HTTP-Routen zu registrieren.",
+    "services_not_registered": "Dienste nicht registriert",
+    "services_registered": "Dienste registriert",
+    "status": "Status",
+    "version": "Version"
+  },
   "tab": {
     "games": {
       "challenges": "Herausf.",
@@ -605,6 +624,7 @@
     },
     "instances": "Instanzen",
     "logs": "Protokolle",
+    "plugins": "Plugins",
     "settings": "Einstellungen",
     "teams": "Teams",
     "users": "Benutzer"

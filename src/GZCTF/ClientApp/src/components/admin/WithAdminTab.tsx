@@ -5,6 +5,7 @@ import {
   mdiFileDocumentOutline,
   mdiFlagOutline,
   mdiPackageVariantClosed,
+  mdiPuzzleOutline,
   mdiSitemapOutline,
 } from '@mdi/js'
 import { Icon } from '@mdi/react'
@@ -37,6 +38,7 @@ export const WithAdminTab: FC<AdminTabProps> = ({ head, headProps, isLoading, ch
       path: 'instances',
     },
     { icon: mdiFileDocumentOutline, title: t('admin.tab.logs'), path: 'logs' },
+    { icon: mdiPuzzleOutline, title: t('admin.tab.plugins'), path: 'plugins' },
     { icon: mdiSitemapOutline, title: t('admin.tab.settings'), path: 'settings' },
   ]
   const getTab = (path: string) => pages.findIndex((page) => path.startsWith(`/admin/${page.path}`))

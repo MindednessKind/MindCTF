@@ -593,6 +593,25 @@
       "student_id": "00000000"
     }
   },
+  "plugins": {
+    "author": "Penulis",
+    "empty": "Tidak ada plugin terpasang.",
+    "enabled": "Aktif",
+    "error": "Kesalahan",
+    "loaded": "Dimuat",
+    "name": "Plugin",
+    "not_loaded": "Tidak dimuat",
+    "notification": {
+      "disabled": "Plugin dinonaktifkan.",
+      "enabled": "Plugin diaktifkan.",
+      "failed": "Gagal memperbarui plugin."
+    },
+    "restart_hint": "Perubahan langsung berlaku untuk plugin yang diaktifkan saat startup. Mengaktifkan plugin yang dinonaktifkan saat startup memerlukan restart server untuk mendaftarkan layanan, tugas latar belakang, hook peristiwa, dan rute HTTP.",
+    "services_not_registered": "Layanan tidak terdaftar",
+    "services_registered": "Layanan terdaftar",
+    "status": "Status",
+    "version": "Versi"
+  },
   "tab": {
     "games": {
       "challenges": "Challenge",
@@ -605,6 +624,7 @@
     },
     "instances": "Instance",
     "logs": "Log",
+    "plugins": "Plugin",
     "settings": "Pengaturan",
     "teams": "Tim",
     "users": "Pengguna"

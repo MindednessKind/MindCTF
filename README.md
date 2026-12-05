@@ -67,6 +67,18 @@ This repository is maintained by [MindednessKind](https://github.com/MindednessK
 - Support metrics and distributed tracing
 - And more...
 
+## Plugins 🧩
+
+MindCTF adds an in-process plugin system on top of GZCTF:
+
+- Drop a .NET class library implementing `IGZCTFPlugin` into the `plugins/` directory.
+- Use event hooks (submission checked, challenge solved, user registered), register
+  services and background tasks, and expose custom HTTP controllers.
+- Manage plugins under **Admin → Plugins** (enable/disable, inspect load errors).
+- See [PLUGINS.md](./PLUGINS.md) for the API and a runnable sample plugin.
+
+> Plugins are trusted code that runs with server permissions. Only install plugins you trust.
+
 ## Getting Started 🚀
 
 Please refer to the [GZCTF documentation](https://gzctf.gzti.me/) for deployment, configuration and administration. The source tree in [`src/`](./src) contains the ASP.NET Core backend and the web frontend.
