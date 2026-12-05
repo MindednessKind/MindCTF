@@ -1,4 +1,5 @@
 using System.Net.Mime;
+using GZCTF.Extensions.Startup;
 using GZCTF.Middlewares;
 using GZCTF.Models.Request.Account;
 using GZCTF.Services.Config;
@@ -31,7 +32,8 @@ public class PasskeyController(
     IAntiforgery antiforgery,
     IConfigService configService,
     ILogger<PasskeyController> logger,
-    IStringLocalizer<Program> localizer) : ControllerBase
+    IStringLocalizer<Program> localizer,
+    IServiceProvider services) : ControllerBase
 {
     private const int MaxPasskeys = 10;
 
@@ -88,6 +90,10 @@ public class PasskeyController(
         if (user.Role == Role.Banned || !await signInManager.CanSignInAsync(user) ||
             await userManager.IsLockedOutAsync(user))
             return PasskeyFailure(StatusCodes.Status401Unauthorized);
+
+        // Passkeys are another local credential and must follow the same SSO policy.
+        if (services.IsLocalLoginBlocked(user.Role))
+            return BadRequest(new RequestResponse(localizer["Sso_LocalLoginDisabled"]));
 
         user.LastSignedInUtc = DateTimeOffset.UtcNow;
         user.UpdateByHttpContext(HttpContext);
