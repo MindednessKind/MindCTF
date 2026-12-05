@@ -12,7 +12,7 @@ comMonitor-Server  ──► 一次性 platform.launchUrl?code=…&deviceId=…
         │
         │ 2. Agent 打开该链接
         ▼
-MindCTF  GET /sso/entry?code=…&deviceId=…
+MindCTF  GET /sso/comonitor?code=…&deviceId=…
         │ 3. 存一次性 nonce cookie，302 到 /sso
         ▼
 MindCTF 前端 /sso 确认页
@@ -32,6 +32,15 @@ MindCTF 服务端 ──► POST {comMonitor}/api/v1/auth/platform/exchange
 - **服务端到服务端**校验。平台从不相信 URL 里的参数本身，只把它们转交 comMonitor 验证。
 - 平台入口票据（`SsoEntryTicket`）是**一次性**的，并绑定浏览器 cookie，防止链接被重放或预取后静默登录。
 - 账号按 `contestantId` 绑定（`UserSsoBinding`），同一选手换设备登录仍是同一个账号。
+
+comMonitor-Server 侧需要配置：
+
+```bash
+PLATFORM_LAUNCH_URL=https://<ctf-host>/sso/comonitor
+PLATFORM_KEY=<shared secret>
+```
+
+`PLATFORM_LAUNCH_URL` 必须指向 MindCTF 的入口路由；留空时服务端只会回退到静态提示页，不会建立平台会话。
 
 ## 配置
 
@@ -78,7 +87,7 @@ GZCTF_ALLOW_LOCAL_ADMIN_LOGIN=1
 
 | 方法 | 路径 | 说明 |
 | --- | --- | --- |
-| GET | `/sso/entry?code=&deviceId=` | comMonitor 打开的平台入口，写票据后跳转确认页 |
+| GET | `/sso/comonitor?code=&deviceId=` | comMonitor 打开的平台入口，写票据后跳转确认页 |
 | GET | `/sso/status` | 确认页读取票据状态 |
 | POST | `/sso/exchange` | 校验票据并完成登录 |
 

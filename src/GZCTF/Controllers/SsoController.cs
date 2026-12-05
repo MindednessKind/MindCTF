@@ -36,11 +36,14 @@ public class SsoController(
     /// Start a sign-in from a comMonitor platform entry link.
     /// </summary>
     /// <remarks>
-    /// Stores a one-time nonce cookie and redirects to the confirmation page, so a
-    /// replayed or prefetched link cannot silently create a session.
+    /// This is the route configured in comMonitor-Server's <c>PLATFORM_LAUNCH_URL</c>, for
+    /// example <c>https://ctf.example.edu/sso/comonitor</c>. Stores a one-time nonce cookie
+    /// and redirects to the confirmation page, so a replayed or prefetched link cannot
+    /// silently create a session.
     /// </remarks>
     /// <response code="302">Redirect to the confirmation page</response>
     /// <response code="400">Missing or invalid parameters</response>
+    [HttpGet("comonitor")]
     [HttpGet("entry")]
     [EnableRateLimiting(nameof(RateLimiter.LimitPolicy.Register))]
     public async Task<IActionResult> Entry([FromQuery] string? code, [FromQuery] string? deviceId,

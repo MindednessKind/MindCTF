@@ -1,5 +1,6 @@
 using System.Net;
-using System.Net.Http.Json;
+using System.Text;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 using GZCTF.Models.Internal;
 using Microsoft.Extensions.Options;
@@ -37,6 +38,35 @@ public sealed class PlatformExchangeResponse
 
     [JsonPropertyName("issuedAt")]
     public string? IssuedAt { get; set; }
+}
+
+/// <summary>
+/// comMonitor-Server wraps every response in an envelope:
+/// <c>{ "ok": true, "data": {...}, "requestId": ..., "serverTime": ... }</c> on success,
+/// and <c>{ "ok": false, "error": { "code": ..., "message": ... } }</c> on failure.
+/// </summary>
+public sealed class ApiEnvelope<T>
+{
+    [JsonPropertyName("ok")]
+    public bool Ok { get; set; }
+
+    [JsonPropertyName("data")]
+    public T? Data { get; set; }
+
+    [JsonPropertyName("error")]
+    public ApiErrorBody? Error { get; set; }
+
+    [JsonPropertyName("requestId")]
+    public string? RequestId { get; set; }
+}
+
+public sealed class ApiErrorBody
+{
+    [JsonPropertyName("code")]
+    public string? Code { get; set; }
+
+    [JsonPropertyName("message")]
+    public string? Message { get; set; }
 }
 
 /// <summary>
@@ -82,21 +112,42 @@ public sealed class SsoExchangeClient(
             var client = httpClientFactory.CreateClient(HttpClientName);
             using var request = new HttpRequestMessage(HttpMethod.Post, endpoint)
             {
-                Content = JsonContent.Create(new PlatformExchangeRequest { Code = code, DeviceId = deviceId })
+                // The contract uses camelCase field names: { "code": ..., "deviceId": ... }.
+                Content = new StringContent(
+                    JsonSerializer.Serialize(new PlatformExchangeRequest { Code = code, DeviceId = deviceId },
+                        JsonOptions),
+                    Encoding.UTF8, "application/json")
             };
             request.Headers.Add("X-Platform-Key", config.PlatformKey);
+            request.Headers.Add("X-Protocol-Version", "1");
 
             using var response = await client.SendAsync(request, token);
-            if (!response.IsSuccessStatusCode)
+            var body = await response.Content.ReadAsStringAsync(token);
+
+            ApiEnvelope<PlatformExchangeResponse>? envelope = null;
+            try
             {
-                var body = await response.Content.ReadAsStringAsync(token);
-                logger.LogWarning("comMonitor platform exchange failed with {Status}: {Body}",
-                    (int)response.StatusCode, Truncate(body));
-                return SsoExchangeResult.Fail("exchange_rejected",
-                    $"comMonitor rejected the entry link ({(int)response.StatusCode}).");
+                envelope = JsonSerializer.Deserialize<ApiEnvelope<PlatformExchangeResponse>>(body,
+                    JsonOptions);
+            }
+            catch (JsonException)
+            {
+                // Fall through to the status-code handling below.
             }
 
-            var identity = await response.Content.ReadFromJsonAsync<PlatformExchangeResponse>(token);
+            if (!response.IsSuccessStatusCode || envelope is null || !envelope.Ok)
+            {
+                var errorCode = envelope?.Error?.Code ?? "exchange_rejected";
+                var errorMessage = envelope?.Error?.Message
+                                   ?? $"comMonitor rejected the entry link ({(int)response.StatusCode}).";
+
+                logger.LogWarning("comMonitor platform exchange failed: {Status} {Code} {Message}",
+                    (int)response.StatusCode, errorCode, errorMessage);
+
+                return SsoExchangeResult.Fail(errorCode, errorMessage);
+            }
+
+            var identity = envelope.Data;
             if (identity is null || string.IsNullOrWhiteSpace(identity.ContestantId))
                 return SsoExchangeResult.Fail("invalid_response", "comMonitor returned an empty identity.");
 
@@ -113,6 +164,5 @@ public sealed class SsoExchangeClient(
         }
     }
 
-    private static string Truncate(string value) =>
-        value.Length <= 512 ? value : value[..512] + "...";
+    private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 }
