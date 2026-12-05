@@ -5,6 +5,8 @@
 
 # GZ::CTF
 
+> **このリポジトリは [MindCTF](https://github.com/MindednessKind/MindCTF) です。[GZ::CTF](https://github.com/GZTimeWalker/GZCTF) のソースコードを基にした完全なフォークであり、GZCTF の公式リリースではなく、原作者による承認も受けていません。英語の説明は [README.md](./README.md) を参照してください。**
+
 [![publish](https://github.com/GZTimeWalker/GZCTF/actions/workflows/ci.yml/badge.svg)](https://github.com/GZTimeWalker/GZCTF/actions/workflows/ci.yml)
 ![version](https://img.shields.io/github/v/release/GZTimeWalker/GZCTF?include_prereleases&label=version)
 ![license](https://img.shields.io/github/license/GZTimeWalker/GZCTF?color=FF5531)

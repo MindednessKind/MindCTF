@@ -5,6 +5,8 @@
 
 # GZ::CTF
 
+> **本仓库是 [MindCTF](https://github.com/MindednessKind/MindCTF)，基于 [GZ::CTF](https://github.com/GZTimeWalker/GZCTF) 源码的完整衍生项目，非 GZCTF 官方发布版本，也未获得其作者背书。英文说明请见 [README.md](./README.md)。**
+
 [![publish](https://github.com/GZTimeWalker/GZCTF/actions/workflows/ci.yml/badge.svg)](https://github.com/GZTimeWalker/GZCTF/actions/workflows/ci.yml)
 ![version](https://img.shields.io/github/v/release/GZTimeWalker/GZCTF?include_prereleases&label=version)
 ![license](https://img.shields.io/github/license/GZTimeWalker/GZCTF?color=FF5531)
